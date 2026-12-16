@@ -1,0 +1,1100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cinelody — Music and Movies</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+      <div class="nav-container">
+        <div class="logo" onclick="showPage('home')" style="cursor: pointer">
+          <strong>Cinelody</strong>
+        </div>
+
+        <div class="search-box">
+          <input type="text" placeholder="Search music, movies, artists..." />
+        </div>
+
+        <nav class="nav-links">
+          <a
+            href="#home"
+            class="nav-link active"
+            onclick="showPage('home', this)"
+            >Home</a
+          >
+          <a href="#music" class="nav-link" onclick="showPage('music', this)"
+            >Music Library</a
+          >
+          <a href="#movies" class="nav-link" onclick="showPage('movies', this)"
+            >Movie Catalog</a
+          >
+          <a
+            href="#details"
+            class="nav-link"
+            onclick="showPage('details', this)"
+            >Movie Details</a
+          >
+          <a
+            href="#categories"
+            class="nav-link"
+            onclick="showPage('categories', this)"
+            >Categories</a
+          >
+          <a
+            href="#watchlist"
+            class="nav-link"
+            onclick="showPage('watchlist', this)"
+            >Watchlist & Favorites</a
+          >
+        </nav>
+
+        <div class="nav-user">
+          <button class="premium-btn">Go Premium</button>
+          <div class="avatar">
+            <img
+              src="https://imgs.search.brave.com/FFvovoEKTJivwKr3KSuzfActw4l4sRKIpLLL641Gfjg/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wMjIv/MDE0LzE4NC9zbWFs/bC91c2VyLWljb24t/bWVtYmVyLWxvZ2lu/LWlzb2xhdGVkLXZl/Y3Rvci5qcGc"
+              alt="User Profile"
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         PAGE 1: HOMEPAGE
+         ==================================================================== -->
+    <main id="page-home" class="main-container page-view active">
+      <!-- ABOVE THE FOLD WRAPPER: Only Hero + Categories visible before scrolling -->
+      <div class="above-the-fold">
+        <!-- HERO SECTION (FEATURED EVENT) -->
+        <section class="hero-section">
+          <div class="hero-content">
+            <span class="hero-tag">FEATURED RELEASE</span>
+            <h1>
+              NOW STREAMING:<br />DUNE PART TWO & THE SOUNDTRACK BY HANS ZIMMER
+            </h1>
+            <p class="hero-subtitle">
+              Experience the cinematic masterpiece and the epic original score
+              by Hans Zimmer.
+            </p>
+            <div class="hero-meta">
+              <span class="rating">★ 4.9</span>
+              <span class="badge">Sci-Fi</span>
+              <span class="badge">Adventure</span>
+              <span class="badge">Music Soundtrack</span>
+            </div>
+            <div class="hero-buttons">
+              <button class="btn btn-primary" onclick="showPage('details')">
+                ▶ Movie Details
+              </button>
+              <button class="btn btn-secondary" onclick="showPage('music')">
+                ♫ Listen Soundtrack
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- EXPLORE CATEGORIES -->
+        <section class="section fold-categories">
+          <div class="section-header">
+            <h2>Explore Categories</h2>
+            <a
+              href="#categories"
+              class="see-all"
+              onclick="showPage('categories')"
+              >See All →</a
+            >
+          </div>
+
+          <div class="category-grid">
+            <div class="cat-card cat-pop" onclick="showPage('categories')">
+              <div class="cat-icon">🎵</div>
+              <h3>Pop</h3>
+              <p>20 tracks</p>
+            </div>
+            <div class="cat-card cat-rock" onclick="showPage('categories')">
+              <div class="cat-icon">🎸</div>
+              <h3>Rock</h3>
+              <p>33 tracks</p>
+            </div>
+            <div class="cat-card cat-hiphop" onclick="showPage('categories')">
+              <div class="cat-icon">🎧</div>
+              <h3>Hip-Hop</h3>
+              <p>28 tracks</p>
+            </div>
+            <div class="cat-card cat-action" onclick="showPage('categories')">
+              <div class="cat-icon">💥</div>
+              <h3>Action</h3>
+              <p>110 movies</p>
+            </div>
+            <div class="cat-card cat-comedy" onclick="showPage('categories')">
+              <div class="cat-icon">😂</div>
+              <h3>Comedy</h3>
+              <p>22 movies</p>
+            </div>
+            <div class="cat-card cat-horror" onclick="showPage('categories')">
+              <div class="cat-icon">👻</div>
+              <h3>Horror</h3>
+              <p>30 movies</p>
+            </div>
+            <div class="cat-card cat-romance" onclick="showPage('categories')">
+              <div class="cat-icon">💖</div>
+              <h3>Romance</h3>
+              <p>20 movies</p>
+            </div>
+            <div class="cat-card cat-drama" onclick="showPage('categories')">
+              <div class="cat-icon">🎭</div>
+              <h3>Drama</h3>
+              <p>32 movies</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- BELOW THE FOLD: TRENDING MUSIC & FEATURED RELEASES -->
+      <section class="section">
+        <div class="section-header">
+          <h2>Trending Music & Featured Releases</h2>
+          <a href="#music" class="see-all" onclick="showPage('music')"
+            >See All →</a
+          >
+        </div>
+
+        <div class="music-grid">
+          <div class="music-card">
+            <div class="music-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300&fit=crop&q=80"
+                alt="After Hours"
+              />
+              <button class="play-btn">▶</button>
+            </div>
+            <h4>After Hours</h4>
+            <p class="artist">The Weeknd</p>
+            <span class="music-plays">25k plays • 3:23</span>
+          </div>
+
+          <div class="music-card">
+            <div class="music-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&fit=crop&q=80"
+                alt="Midnight City"
+              />
+              <button class="play-btn">▶</button>
+            </div>
+            <h4>Midnight City</h4>
+            <p class="artist">M83</p>
+            <span class="music-plays">21k plays • 3:35</span>
+          </div>
+          <div class="music-card">
+            <div class="music-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=300&fit=crop&q=80"
+                alt="HIT ME HARD AND SOFT"
+              />
+              <button class="play-btn">▶</button>
+            </div>
+            <h4>HIT ME HARD AND SOFT</h4>
+            <p class="artist">Billie Eilish</p>
+            <span class="music-plays">31k plays • 4:12</span>
+          </div>
+          <div class="music-card">
+            <div class="music-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=300&fit=crop&q=80"
+                alt="Dune Soundtrack"
+              />
+              <button class="play-btn">▶</button>
+            </div>
+            <h4>Dune: Part Two OST</h4>
+            <p class="artist">Hans Zimmer</p>
+            <span class="music-plays">23k plays • 23:35</span>
+          </div>
+          <div class="music-card">
+            <div class="music-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?w=300&fit=crop&q=80"
+                alt="Mr. Morale"
+              />
+              <button class="play-btn">▶</button>
+            </div>
+            <h4>Mr. Morale</h4>
+            <p class="artist">Kendrick Lamar</p>
+            <span class="music-plays">18k plays • 2:45</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RECOMMENDED ARTISTS -->
+      <section class="section">
+        <div class="section-header">
+          <h2>Recommended Artists</h2>
+          <a href="#music" class="see-all" onclick="showPage('music')"
+            >Explore Artists →</a
+          >
+        </div>
+        <div class="artist-grid">
+          <div class="artist-card">
+            <img
+              src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=200&fit=crop&q=80"
+              alt="The Weeknd"
+            />
+            <h4>The Weeknd</h4>
+            <p>R&B / Pop</p>
+          </div>
+          <div class="artist-card">
+            <img
+              src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=200&fit=crop&q=80"
+              alt="Hans Zimmer"
+            />
+            <h4>Hans Zimmer</h4>
+            <p>Film Score</p>
+          </div>
+          <div class="artist-card">
+            <img
+              src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=200&fit=crop&q=80"
+              alt="Billie Eilish"
+            />
+            <h4>Billie Eilish</h4>
+            <p>Alt-Pop</p>
+          </div>
+          <div class="artist-card">
+            <img
+              src="https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?w=200&fit=crop&q=80"
+              alt="Kendrick Lamar"
+            />
+            <h4>Kendrick Lamar</h4>
+            <p>Hip-Hop</p>
+          </div>
+          <div class="artist-card">
+            <img
+              src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=200&fit=crop&q=80"
+              alt="M83"
+            />
+            <h4>M83</h4>
+            <p>Electronic</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURED & TRENDING MOVIES -->
+      <section class="section">
+        <div class="section-header">
+          <h2>Featured & Trending Movies</h2>
+          <a href="#movies" class="see-all" onclick="showPage('movies')"
+            >See All →</a
+          >
+        </div>
+
+        <div class="movie-grid">
+          <div class="movie-card" onclick="showPage('details')">
+            <img
+              src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=300&h=450&fit=crop&q=80"
+              alt="Oppenheimer"
+              class="movie-poster"
+            />
+            <div class="movie-info">
+              <h4>Oppenheimer</h4>
+              <div class="movie-tags">
+                <span>Drama</span> • <span>History</span>
+              </div>
+              <div class="movie-footer">
+                <span class="movie-rating">★ 4.9</span>
+                <span class="movie-year">2023</span>
+              </div>
+            </div>
+          </div>
+          <div class="movie-card" onclick="showPage('details')">
+            <img
+              src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=300&h=450&fit=crop&q=80"
+              alt="Dune: Part Two"
+              class="movie-poster"
+            />
+            <div class="movie-info">
+              <h4>Dune: Part Two</h4>
+              <div class="movie-tags">
+                <span>Sci-Fi</span> • <span>Adventure</span>
+              </div>
+              <div class="movie-footer">
+                <span class="movie-rating">★ 4.8</span>
+                <span class="movie-year">2024</span>
+              </div>
+            </div>
+          </div>
+          <div class="movie-card" onclick="showPage('details')">
+            <img
+              src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=300&h=450&fit=crop&q=80"
+              alt="EEAAO"
+              class="movie-poster"
+            />
+            <div class="movie-info">
+              <h4>Everything Everywhere All at Once</h4>
+              <div class="movie-tags">
+                <span>Sci-Fi</span> • <span>Action</span>
+              </div>
+              <div class="movie-footer">
+                <span class="movie-rating">★ 4.7</span>
+                <span class="movie-year">2022</span>
+              </div>
+            </div>
+          </div>
+          <div class="movie-card" onclick="showPage('details')">
+            <img
+              src="https://images.unsplash.com/photo-1635805737707-575885ab0820?w=300&h=450&fit=crop&q=80"
+              alt="Spider-Man"
+              class="movie-poster"
+            />
+            <div class="movie-info">
+              <h4>Spider-Man: Across the Spider-Verse</h4>
+              <div class="movie-tags">
+                <span>Animation</span> • <span>Action</span>
+              </div>
+              <div class="movie-footer">
+                <span class="movie-rating">★ 4.8</span>
+                <span class="movie-year">2023</span>
+              </div>
+            </div>
+          </div>
+          <div class="movie-card" onclick="showPage('details')">
+            <img
+              src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=300&h=450&fit=crop&q=80"
+              alt="The Batman"
+              class="movie-poster"
+            />
+            <div class="movie-info">
+              <h4>The Batman</h4>
+              <div class="movie-tags">
+                <span>Action</span> • <span>Crime</span>
+              </div>
+              <div class="movie-footer">
+                <span class="movie-rating">★ 4.6</span>
+                <span class="movie-year">2022</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TWO-COLUMN SECTION: QUICK PEEK & WATCHLIST -->
+      <div class="two-column-layout">
+        <section class="column-left">
+          <div class="section-header">
+            <h2>Movie Details & Synopsis Quick Peek</h2>
+          </div>
+
+          <div class="quick-peek-box">
+            <div class="peek-poster">
+              <img
+                src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=200&h=300&fit=crop&q=80"
+                alt="Dune"
+              />
+            </div>
+            <div class="peek-details">
+              <h3>Dune: Part Two</h3>
+              <p class="peek-meta">
+                Director: Denis Villeneuve | Release: March 2024
+              </p>
+              <p class="peek-cast">
+                Cast: Timothée Chalamet, Zendaya, Rebecca Ferguson
+              </p>
+              <p class="peek-synopsis">
+                Paul Atreides unites with Chani and the Fremen while seeking
+                revenge against the conspirators who destroyed his family.
+                Facing a choice between the love of his life and the fate of the
+                universe, he endeavors to prevent a terrible future only he can
+                foresee.
+              </p>
+              <div class="peek-tags">
+                <span class="badge">Sci-Fi</span>
+                <span class="badge">Drama</span>
+                <span class="badge">Action</span>
+              </div>
+              <button class="btn btn-primary" onclick="showPage('details')">
+                View Full Details
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="column-right">
+          <div class="section-header">
+            <h2>Your Watchlist & Favorites</h2>
+          </div>
+
+          <div class="sidebar-box">
+            <h3>My Watchlist</h3>
+            <div class="mini-list">
+              <div class="mini-item">
+                <img
+                  src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=80&fit=crop&q=80"
+                  alt="Oppenheimer"
+                />
+                <div>
+                  <h5>Oppenheimer</h5>
+                  <p>Drama • 2023</p>
+                </div>
+              </div>
+              <div class="mini-item">
+                <img
+                  src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=80&fit=crop&q=80"
+                  alt="EEAAO"
+                />
+                <div>
+                  <h5>Everything Everywhere</h5>
+                  <p>Sci-Fi • 2022</p>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="margin-top">Saved Music Favorites</h3>
+            <div class="mini-list">
+              <div class="mini-item">
+                <img
+                  src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=80&fit=crop&q=80"
+                  alt="The Weeknd"
+                />
+                <div>
+                  <h5>After Hours</h5>
+                  <p>The Weeknd ❤️</p>
+                </div>
+              </div>
+              <div class="mini-item">
+                <img
+                  src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=80&fit=crop&q=80"
+                  alt="M83"
+                />
+                <div>
+                  <h5>Midnight City</h5>
+                  <p>M83 ❤️</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ====================================================================
+         PAGE 2: MUSIC LIBRARY (12 SONGS WITH COVERS, ARTISTS, GENRES, DATES)
+         ==================================================================== -->
+    <main id="page-music" class="main-container page-view">
+      <div class="section-header">
+        <h2>Music Library (12 Featured Tracks)</h2>
+        <span class="badge">All Genres</span>
+      </div>
+      <div class="catalog-grid-4">
+        <div class="music-card">
+          <div class="music-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300&fit=crop&q=80"
+              alt="After Hours"
+            />
+            <button class="play-btn">▶</button>
+          </div>
+          <h4>After Hours</h4>
+          <p class="artist">The Weeknd</p>
+          <span class="music-plays">Pop / R&B • Mar 20, 2020</span>
+        </div>
+        <div class="music-card">
+          <div class="music-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&fit=crop&q=80"
+              alt="Midnight City"
+            />
+            <button class="play-btn">▶</button>
+          </div>
+          <h4>Midnight City</h4>
+          <p class="artist">M83</p>
+          <span class="music-plays">Electronic • Aug 16, 2011</span>
+        </div>
+        <div class="music-card">
+          <div class="music-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=300&fit=crop&q=80"
+              alt="BIRDS OF A FEATHER"
+            />
+            <button class="play-btn">▶</button>
+          </div>
+          <h4>BIRDS OF A FEATHER</h4>
+          <p class="artist">Billie Eilish</p>
+          <span class="music-plays">Pop • May 17, 2024</span>
+        </div>
+        <div class="music-card">
+          <div class="music-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=300&fit=crop&q=80"
+              alt="A Time of Quiet Between the Storms"
+            />
+            <button class="play-btn">▶</button>
+          </div>
+          <h4>A Time of Quiet Between the Storms</h4>
+          <p class="artist">Hans Zimmer</p>
+          <span class="music-plays">Soundtrack • Feb 23, 2024</span>
+        </div>
+        <div class="music-card">
+          <div class="music-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?w=300&fit=crop&q=80"
+              alt="N95"
+            />
+            <button class="play-btn">▶</button>
+          </div>
+          <h4>N95</h4>
+          <p class="artist">Kendrick Lamar</p>
+          <span class="music-plays">Hip-Hop • May 13, 2022</span>
+        </div>
+        <div class="music-card">
+          <div class="music-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300&fit=crop&q=80"
+              alt="Do I Wanna Know?"
+            />
+            <button class="play-btn">▶</button>
+          </div>
+          <h4>Do I Wanna Know?</h4>
+          <p class="artist">Arctic Monkeys</p>
+          <span class="music-plays">Rock • Jun 19, 2013</span>
+        </div>
+        <div class="music-card">
+          <div class="music-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&fit=crop&q=80"
+              alt="Blinding Lights"
+            />
+            <button class="play-btn">▶</button>
+          </div>
+          <h4>Blinding Lights</h4>
+          <p class="artist">The Weeknd</p>
+          <span class="music-plays">Pop • Nov 29, 2019</span>
+        </div>
+        <div class="music-card">
+          <div class="music-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300&fit=crop&q=80"
+              alt="Starboy"
+            />
+            <button class="play-btn">▶</button>
+          </div>
+          <h4>Starboy</h4>
+          <p class="artist">The Weeknd, Daft Punk</p>
+          <span class="music-plays">Pop / R&B • Sep 21, 2016</span>
+        </div>
+        <div class="music-card">
+          <div class="music-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=300&fit=crop&q=80"
+              alt="Everlong"
+            />
+            <button class="play-btn">▶</button>
+          </div>
+          <h4>Everlong</h4>
+          <p class="artist">Foo Fighters</p>
+          <span class="music-plays">Rock • Aug 18, 1997</span>
+        </div>
+        <div class="music-card">
+          <div class="music-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1487180144351-b8472da7d491?w=300&fit=crop&q=80"
+              alt="SICKO MODE"
+            />
+            <button class="play-btn">▶</button>
+          </div>
+          <h4>SICKO MODE</h4>
+          <p class="artist">Travis Scott</p>
+          <span class="music-plays">Hip-Hop • Aug 3, 2018</span>
+        </div>
+        <div class="music-card">
+          <div class="music-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=300&fit=crop&q=80"
+              alt="Time"
+            />
+            <button class="play-btn">▶</button>
+          </div>
+          <h4>Time (Inception OST)</h4>
+          <p class="artist">Hans Zimmer</p>
+          <span class="music-plays">Soundtrack • Jul 13, 2010</span>
+        </div>
+        <div class="music-card">
+          <div class="music-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1460723237483-7a6dc9d0b212?w=300&fit=crop&q=80"
+              alt="Levitating"
+            />
+            <button class="play-btn">▶</button>
+          </div>
+          <h4>Levitating</h4>
+          <p class="artist">Dua Lipa</p>
+          <span class="music-plays">Pop • Mar 27, 2020</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- ====================================================================
+         PAGE 3: MOVIE CATALOG (12 MOVIES WITH POSTERS, TITLES, GENRES, YEARS)
+         ==================================================================== -->
+    <main id="page-movies" class="main-container page-view">
+      <div class="section-header">
+        <h2>Movie Catalog (12 Featured Titles)</h2>
+        <span class="badge">HD & 4K</span>
+      </div>
+      <div class="catalog-grid-4">
+        <div class="movie-card" onclick="showPage('details')">
+          <img
+            src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=300&h=450&fit=crop&q=80"
+            alt="Dune: Part Two"
+            class="movie-poster"
+          />
+          <div class="movie-info">
+            <h4>Dune: Part Two</h4>
+            <div class="movie-tags">Sci-Fi • Adventure</div>
+            <div class="movie-footer">
+              <span class="movie-rating">★ 4.9</span
+              ><span class="movie-year">2024</span>
+            </div>
+          </div>
+        </div>
+        <div class="movie-card" onclick="showPage('details')">
+          <img
+            src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=300&h=450&fit=crop&q=80"
+            alt="Oppenheimer"
+            class="movie-poster"
+          />
+          <div class="movie-info">
+            <h4>Oppenheimer</h4>
+            <div class="movie-tags">Drama • History</div>
+            <div class="movie-footer">
+              <span class="movie-rating">★ 4.9</span
+              ><span class="movie-year">2023</span>
+            </div>
+          </div>
+        </div>
+        <div class="movie-card" onclick="showPage('details')">
+          <img
+            src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=300&h=450&fit=crop&q=80"
+            alt="EEAAO"
+            class="movie-poster"
+          />
+          <div class="movie-info">
+            <h4>Everything Everywhere All at Once</h4>
+            <div class="movie-tags">Sci-Fi • Action</div>
+            <div class="movie-footer">
+              <span class="movie-rating">★ 4.7</span
+              ><span class="movie-year">2022</span>
+            </div>
+          </div>
+        </div>
+        <div class="movie-card" onclick="showPage('details')">
+          <img
+            src="https://images.unsplash.com/photo-1635805737707-575885ab0820?w=300&h=450&fit=crop&q=80"
+            alt="Spider-Man"
+            class="movie-poster"
+          />
+          <div class="movie-info">
+            <h4>Spider-Man: Across the Spider-Verse</h4>
+            <div class="movie-tags">Animation • Action</div>
+            <div class="movie-footer">
+              <span class="movie-rating">★ 4.8</span
+              ><span class="movie-year">2023</span>
+            </div>
+          </div>
+        </div>
+        <div class="movie-card" onclick="showPage('details')">
+          <img
+            src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=300&h=450&fit=crop&q=80"
+            alt="The Batman"
+            class="movie-poster"
+          />
+          <div class="movie-info">
+            <h4>The Batman</h4>
+            <div class="movie-tags">Action • Crime</div>
+            <div class="movie-footer">
+              <span class="movie-rating">★ 4.6</span
+              ><span class="movie-year">2022</span>
+            </div>
+          </div>
+        </div>
+        <div class="movie-card" onclick="showPage('details')">
+          <img
+            src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=300&h=450&fit=crop&q=80"
+            alt="Interstellar"
+            class="movie-poster"
+          />
+          <div class="movie-info">
+            <h4>Interstellar</h4>
+            <div class="movie-tags">Sci-Fi • Drama</div>
+            <div class="movie-footer">
+              <span class="movie-rating">★ 4.9</span
+              ><span class="movie-year">2014</span>
+            </div>
+          </div>
+        </div>
+        <div class="movie-card" onclick="showPage('details')">
+          <img
+            src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=300&h=450&fit=crop&q=80"
+            alt="Inception"
+            class="movie-poster"
+          />
+          <div class="movie-info">
+            <h4>Inception</h4>
+            <div class="movie-tags">Action • Sci-Fi</div>
+            <div class="movie-footer">
+              <span class="movie-rating">★ 4.8</span
+              ><span class="movie-year">2010</span>
+            </div>
+          </div>
+        </div>
+        <div class="movie-card" onclick="showPage('details')">
+          <img
+            src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=300&h=450&fit=crop&q=80"
+            alt="The Dark Knight"
+            class="movie-poster"
+          />
+          <div class="movie-info">
+            <h4>The Dark Knight</h4>
+            <div class="movie-tags">Action • Drama</div>
+            <div class="movie-footer">
+              <span class="movie-rating">★ 4.9</span
+              ><span class="movie-year">2008</span>
+            </div>
+          </div>
+        </div>
+        <div class="movie-card" onclick="showPage('details')">
+          <img
+            src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=300&h=450&fit=crop&q=80"
+            alt="La La Land"
+            class="movie-poster"
+          />
+          <div class="movie-info">
+            <h4>La La Land</h4>
+            <div class="movie-tags">Romance • Drama</div>
+            <div class="movie-footer">
+              <span class="movie-rating">★ 4.7</span
+              ><span class="movie-year">2016</span>
+            </div>
+          </div>
+        </div>
+        <div class="movie-card" onclick="showPage('details')">
+          <img
+            src="https://images.unsplash.com/photo-1505686994434-e3cc5abf1330?w=300&h=450&fit=crop&q=80"
+            alt="Get Out"
+            class="movie-poster"
+          />
+          <div class="movie-info">
+            <h4>Get Out</h4>
+            <div class="movie-tags">Horror • Thriller</div>
+            <div class="movie-footer">
+              <span class="movie-rating">★ 4.6</span
+              ><span class="movie-year">2017</span>
+            </div>
+          </div>
+        </div>
+        <div class="movie-card" onclick="showPage('details')">
+          <img
+            src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?w=300&h=450&fit=crop&q=80"
+            alt="The Grand Budapest Hotel"
+            class="movie-poster"
+          />
+          <div class="movie-info">
+            <h4>The Grand Budapest Hotel</h4>
+            <div class="movie-tags">Comedy • Drama</div>
+            <div class="movie-footer">
+              <span class="movie-rating">★ 4.7</span
+              ><span class="movie-year">2014</span>
+            </div>
+          </div>
+        </div>
+        <div class="movie-card" onclick="showPage('details')">
+          <img
+            src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=300&h=450&fit=crop&q=80"
+            alt="Parasite"
+            class="movie-poster"
+          />
+          <div class="movie-info">
+            <h4>Parasite</h4>
+            <div class="movie-tags">Drama • Thriller</div>
+            <div class="movie-footer">
+              <span class="movie-rating">★ 4.9</span
+              ><span class="movie-year">2019</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ====================================================================
+         PAGE 4: MOVIE DETAILS (SYNOPSIS, CAST, DIRECTOR, GENRE, RELEASE DATE)
+         ==================================================================== -->
+    <main id="page-details" class="main-container page-view">
+      <div class="section-header">
+        <h2>Movie Details</h2>
+        <button class="btn btn-secondary" onclick="showPage('movies')">
+          ← Back to Catalog
+        </button>
+      </div>
+
+      <div class="quick-peek-box" style="margin-bottom: 30px">
+        <div class="peek-poster">
+          <img
+            src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=300&h=450&fit=crop&q=80"
+            alt="Dune: Part Two"
+            style="width: 220px"
+          />
+        </div>
+        <div class="peek-details">
+          <span class="hero-tag">FEATURED FILM</span>
+          <h3 style="font-size: 28px; margin-top: 10px">Dune: Part Two</h3>
+          <p class="peek-meta">
+            <strong>Director:</strong> Denis Villeneuve |
+            <strong>Release Date:</strong> March 1, 2024
+          </p>
+          <p class="peek-cast">
+            <strong>Cast Members:</strong> Timothée Chalamet, Zendaya, Rebecca
+            Ferguson, Josh Brolin, Austin Butler, Florence Pugh
+          </p>
+          <p class="peek-synopsis" style="font-size: 15px">
+            Paul Atreides unites with Chani and the Fremen while on a warpath of
+            revenge against the conspirators who destroyed his family. Facing a
+            choice between the love of his life and the fate of the known
+            universe, he endeavors to prevent a terrible future only he can
+            foresee.
+          </p>
+          <div class="peek-tags">
+            <span class="badge">Sci-Fi</span>
+            <span class="badge">Adventure</span>
+            <span class="badge">Drama</span>
+            <span class="rating">★ 4.9 / 5.0</span>
+          </div>
+          <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="showPage('watchlist')">
+              + Add to Watchlist
+            </button>
+            <button class="btn btn-secondary" onclick="showPage('music')">
+              ♫ View Original Soundtrack
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-peek-box">
+        <div class="peek-poster">
+          <img
+            src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=300&h=450&fit=crop&q=80"
+            alt="Oppenheimer"
+            style="width: 220px"
+          />
+        </div>
+        <div class="peek-details">
+          <h3 style="font-size: 24px">Oppenheimer</h3>
+          <p class="peek-meta">
+            <strong>Director:</strong> Christopher Nolan |
+            <strong>Release Date:</strong> July 21, 2023
+          </p>
+          <p class="peek-cast">
+            <strong>Cast Members:</strong> Cillian Murphy, Emily Blunt, Matt
+            Damon, Robert Downey Jr., Florence Pugh
+          </p>
+          <p class="peek-synopsis" style="font-size: 15px">
+            The story of American scientist J. Robert Oppenheimer and his role
+            in the development of the atomic bomb during World War II, tracing
+            his rise at Los Alamos and the political fallout that followed.
+          </p>
+          <div class="peek-tags">
+            <span class="badge">Drama</span>
+            <span class="badge">History</span>
+            <span class="badge">Biography</span>
+            <span class="rating">★ 4.9 / 5.0</span>
+          </div>
+          <button class="btn btn-primary" onclick="showPage('watchlist')">
+            + Add to Watchlist
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ====================================================================
+         PAGE 5: MUSIC AND MOVIE CATEGORIES
+         ==================================================================== -->
+    <main id="page-categories" class="main-container page-view">
+      <div class="section-header">
+        <h2>Music & Movie Categories</h2>
+      </div>
+      <div class="category-grid" style="margin-bottom: 40px">
+        <div class="cat-card cat-pop">
+          <div class="cat-icon">🎵</div>
+          <h3>Pop</h3>
+          <p>20 tracks • Chart Hits & Synth-Pop</p>
+        </div>
+        <div class="cat-card cat-rock">
+          <div class="cat-icon">🎸</div>
+          <h3>Rock</h3>
+          <p>33 tracks • Classic & Alternative Rock</p>
+        </div>
+        <div class="cat-card cat-hiphop">
+          <div class="cat-icon">🎧</div>
+          <h3>Hip-Hop</h3>
+          <p>28 tracks • Rap, Beats & Trap</p>
+        </div>
+        <div class="cat-card cat-action">
+          <div class="cat-icon">💥</div>
+          <h3>Action</h3>
+          <p>110 movies • Blockbusters & Thrillers</p>
+        </div>
+        <div class="cat-card cat-comedy">
+          <div class="cat-icon">😂</div>
+          <h3>Comedy</h3>
+          <p>22 movies • Stand-up & Satire</p>
+        </div>
+        <div class="cat-card cat-horror">
+          <div class="cat-icon">👻</div>
+          <h3>Horror</h3>
+          <p>30 movies • Supernatural & Slasher</p>
+        </div>
+        <div class="cat-card cat-romance">
+          <div class="cat-icon">💖</div>
+          <h3>Romance</h3>
+          <p>20 movies • Love Stories & Musicals</p>
+        </div>
+        <div class="cat-card cat-drama">
+          <div class="cat-icon">🎭</div>
+          <h3>Drama</h3>
+          <p>32 movies • Award-Winning Cinema</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- ====================================================================
+         PAGE 6: WATCHLIST AND FAVORITES INTERFACE
+         ==================================================================== -->
+    <main id="page-watchlist" class="main-container page-view">
+      <div class="section-header">
+        <h2>Your Watchlist & Saved Favorites</h2>
+      </div>
+
+      <div class="two-column-layout">
+        <section class="column-left">
+          <div class="section-header">
+            <h2>Saved Movie Watchlist</h2>
+          </div>
+          <div class="sidebar-box">
+            <div class="mini-list">
+              <div class="mini-item">
+                <img
+                  src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=80&fit=crop&q=80"
+                  alt="Dune: Part Two"
+                />
+                <div style="flex: 1">
+                  <h5>Dune: Part Two</h5>
+                  <p>Sci-Fi • Adventure • 2024</p>
+                </div>
+                <span class="badge">Saved</span>
+              </div>
+              <div class="mini-item">
+                <img
+                  src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=80&fit=crop&q=80"
+                  alt="Oppenheimer"
+                />
+                <div style="flex: 1">
+                  <h5>Oppenheimer</h5>
+                  <p>Drama • History • 2023</p>
+                </div>
+                <span class="badge">Saved</span>
+              </div>
+              <div class="mini-item">
+                <img
+                  src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=80&fit=crop&q=80"
+                  alt="EEAAO"
+                />
+                <div style="flex: 1">
+                  <h5>Everything Everywhere All at Once</h5>
+                  <p>Sci-Fi • Action • 2022</p>
+                </div>
+                <span class="badge">Saved</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="column-right">
+          <div class="section-header">
+            <h2>Favorite Songs</h2>
+          </div>
+          <div class="sidebar-box">
+            <div class="mini-list">
+              <div class="mini-item">
+                <img
+                  src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=80&fit=crop&q=80"
+                  alt="After Hours"
+                />
+                <div style="flex: 1">
+                  <h5>After Hours</h5>
+                  <p>The Weeknd • Pop</p>
+                </div>
+                <span>❤️</span>
+              </div>
+              <div class="mini-item">
+                <img
+                  src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=80&fit=crop&q=80"
+                  alt="Midnight City"
+                />
+                <div style="flex: 1">
+                  <h5>Midnight City</h5>
+                  <p>M83 • Electronic</p>
+                </div>
+                <span>❤️</span>
+              </div>
+              <div class="mini-item">
+                <img
+                  src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=80&fit=crop&q=80"
+                  alt="Dune OST"
+                />
+                <div style="flex: 1">
+                  <h5>Dune: Part Two OST</h5>
+                  <p>Hans Zimmer • Score</p>
+                </div>
+                <span>❤️</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+      <p>&copy; 2026 Cinelody. Developed for Music and Movie Explorers.</p>
+      <div class="footer-links">
+        <a href="#home" onclick="showPage('home')">Home</a> |
+        <a href="#music" onclick="showPage('music')">Music Library</a> |
+        <a href="#movies" onclick="showPage('movies')">Movie Catalog</a> |
+        <a href="#categories" onclick="showPage('categories')">Categories</a> |
+        <a href="#watchlist" onclick="showPage('watchlist')">Watchlist</a>
+      </div>
+    </footer>
+
+    <script>
+      function showPage(pageId, linkEl) {
+        document.querySelectorAll(".page-view").forEach((page) => {
+          page.classList.remove("active");
+        });
+        document.getElementById("page-" + pageId).classList.add("active");
+
+        document.querySelectorAll(".nav-link").forEach((link) => {
+          link.classList.remove("active");
+        });
+        if (linkEl) {
+          linkEl.classList.add("active");
+        } else {
+          const matchingLink = document.querySelector(
+            `.nav-link[href="#${pageId}"]`,
+          );
+          if (matchingLink) matchingLink.classList.add("active");
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    </script>
+  </body>
+</html>
