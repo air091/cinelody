@@ -4,21 +4,77 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cinelody — Music and Movies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Archivo+Black&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="assets/logo.png" type="image/x-icon" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <!-- Place this ONCE right after <body> -->
+    <svg width="0" height="0" style="position: absolute; pointer-events: none">
+      <defs>
+        <linearGradient id="glossWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="55%" stop-color="#f1f5f9" />
+          <stop offset="100%" stop-color="#cbd5e1" />
+        </linearGradient>
+        <linearGradient id="glossGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fef08a" />
+          <stop offset="50%" stop-color="#facc15" />
+          <stop offset="100%" stop-color="#ca8a04" />
+        </linearGradient>
+        <linearGradient id="glossCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#a5f3fc" />
+          <stop offset="50%" stop-color="#22d3ee" />
+          <stop offset="100%" stop-color="#0284c7" />
+        </linearGradient>
+        <filter id="icon3dShadow" x="-25%" y="-25%" width="150%" height="150%">
+          <feDropShadow
+            dx="0"
+            dy="4"
+            stdDeviation="2.5"
+            flood-color="#000000"
+            flood-opacity="0.45"
+          />
+        </filter>
+      </defs>
+    </svg>
+
     <!-- NAVIGATION BAR -->
     <header class="navbar">
       <div class="nav-container">
-        <div class="logo" onclick="showPage('home')" style="cursor: pointer">
-          <strong>Cinelody</strong>
+        <div
+          class="logo"
+          onclick="showPage('home')"
+          style="cursor: pointer"
+          aria-label="Cinelody Home"
+        >
+          <img src="assets/logo.png" alt="" width="36px" />
+          <span class="logo-wordmark">
+            <span class="logo-cine">Cine</span
+            ><span class="logo-lody">Lody</span>
+          </span>
         </div>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          onclick="toggleMenu(this)"
+        >
+          ☰
+        </button>
 
         <div class="search-box">
           <input type="text" placeholder="Search music, movies, artists..." />
         </div>
 
-        <nav class="nav-links">
+        <nav class="nav-links" id="navLinks">
           <a
             href="#home"
             class="nav-link active"
@@ -52,7 +108,7 @@
         </nav>
 
         <div class="nav-user">
-          <button class="premium-btn">Go Premium</button>
+          <button type="button" class="premium-btn">Go Premium</button>
           <div class="avatar">
             <img
               src="https://imgs.search.brave.com/FFvovoEKTJivwKr3KSuzfActw4l4sRKIpLLL641Gfjg/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wMjIv/MDE0LzE4NC9zbWFs/bC91c2VyLWljb24t/bWVtYmVyLWxvZ2lu/LWlzb2xhdGVkLXZl/Y3Rvci5qcGc"
@@ -69,30 +125,105 @@
     <main id="page-home" class="main-container page-view active">
       <!-- ABOVE THE FOLD WRAPPER: Only Hero + Categories visible before scrolling -->
       <div class="above-the-fold">
-        <!-- HERO SECTION (FEATURED EVENT) -->
+        <!-- HERO SECTION: WEBSITE SUMMARY & INTERACTIVE MEDIA SHOWCASE -->
         <section class="hero-section">
-          <div class="hero-content">
-            <span class="hero-tag">FEATURED RELEASE</span>
-            <h1>
-              NOW STREAMING:<br />DUNE PART TWO & THE SOUNDTRACK BY HANS ZIMMER
-            </h1>
-            <p class="hero-subtitle">
-              Experience the cinematic masterpiece and the epic original score
-              by Hans Zimmer.
-            </p>
-            <div class="hero-meta">
-              <span class="rating">★ 4.9</span>
-              <span class="badge">Sci-Fi</span>
-              <span class="badge">Adventure</span>
-              <span class="badge">Music Soundtrack</span>
+          <div class="hero-container-split">
+            <!-- LEFT COLUMN: Interactive Dynamic Media Cards (Clickable) -->
+            <div class="hero-media-showcase">
+              <!-- Movie Dynamic Card (Clickable to Movie Details) -->
+              <div
+                class="hero-media-card movie-card-active"
+                onclick="showPage('details')"
+                style="cursor: pointer"
+              >
+                <div class="hero-movie-poster">
+                  <img
+                    src="https://imgs.search.brave.com/fR-YGSyYJ3dzFa8AxXRNBx9uh0h5DSf4bSUuWvMgf-s/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlLzg3alpFVnA0/Rlc2R3dUeDU2bWJi/cUlRUUY3NS5qcGc"
+                    alt="Dune Part Two"
+                  />
+                </div>
+                <div class="hero-movie-details">
+                  <span class="hero-card-badge">FEATURED MOVIE</span>
+                  <h3>Dune: Part Two</h3>
+                  <div class="hero-card-meta">
+                    <span class="rating">★ 4.9</span>
+                    <span class="badge">Sci-Fi</span>
+                    <span class="badge">Adventure</span>
+                  </div>
+                  <p class="hero-card-desc">
+                    Paul Atreides unites with Chani and the Fremen on a warpath
+                    of revenge.
+                  </p>
+                  <button class="btn btn-primary btn-sm">
+                    ▶ Movie Details
+                  </button>
+                  <span class="click-hint">Click to view movie details</span>
+                </div>
+              </div>
+
+              <!-- Music Floating Card (With Play Button) -->
+              <div
+                class="hero-music-floating"
+                onclick="showPage('music')"
+                style="cursor: pointer"
+              >
+                <div class="music-mini-thumb">
+                  <img
+                    src="https://imgs.search.brave.com/GY7QG8_qd3nUdoS5Xqs4oEZt5ATrfyb9ghq97yTvdw4/rs:fit:500:0:0:0/g:ce/aHR0cHM6Ly91cGxv/YWQud2lraW1lZGlh/Lm9yZy93aWtpcGVk/aWEvZW4vdGh1bWIv/ZS9lNi9UaGVfV2Vl/a25kXy1fQmxpbmRp/bmdfTGlnaHRzLnBu/Zy81MDBweC1UaGVf/V2Vla25kXy1fQmxp/bmRpbmdfTGlnaHRz/LnBuZw"
+                    alt="Music Soundtrack"
+                  />
+                  <button class="hero-play-btn" aria-label="Play Soundtrack">
+                    ▶
+                  </button>
+                </div>
+                <div class="music-mini-info">
+                  <span class="hero-music-tag">NOW STREAMING SOUNDTRACK</span>
+                  <h4>The Soundtrack — Hans Zimmer</h4>
+                  <p>Epic Cinematic Score • ★ 5.0</p>
+                </div>
+              </div>
+
+              <!-- Slide Indicators -->
+              <div class="hero-slide-indicators">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="indicator-label"
+                  >Featured Releases • Live Preview</span
+                >
+              </div>
             </div>
-            <div class="hero-buttons">
-              <button class="btn btn-primary" onclick="showPage('details')">
-                ▶ Movie Details
-              </button>
-              <button class="btn btn-secondary" onclick="showPage('music')">
-                ♫ Listen Soundtrack
-              </button>
+
+            <!-- RIGHT COLUMN: Brand Identity & Website Summary -->
+            <div class="hero-summary-content">
+              <div class="hero-brand-header">
+                <img src="assets/logo.png" alt="logo" width="36px" />
+                <div class="hero-logo-text">
+                  <span class="logo-cine" style="font-size: 38px">Cine</span
+                  ><span class="logo-lody" style="font-size: 24px">Lody</span>
+                </div>
+              </div>
+
+              <span class="hero-sub-tag"
+                >YOUR ULTIMATE MUSIC & MOVIE PLATFORM</span
+              >
+              <h2>Where Cinema Meets Sound</h2>
+              <p class="summary-text">
+                Explore, stream, and discover an interconnected universe of
+                cinematic masterpieces and epic soundtracks. Browse curated
+                movie catalogs, listen to original soundtracks, build custom
+                watchlists, and enjoy a seamless music & film experience in one
+                place.
+              </p>
+
+              <div class="hero-action-buttons">
+                <button class="btn btn-primary" onclick="showPage('music')">
+                  ♫ Explore Music Library
+                </button>
+                <button class="btn btn-secondary" onclick="showPage('movies')">
+                  Browse Movie Catalog ▶
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -537,15 +668,15 @@
           </div>
           <div class="artist-card">
             <img
-              src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=200&fit=crop&q=80"
-              alt="Hans Zimmer"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlh_XYjSk6mqmKlZF8V7RvOW2fGoSJFnGHAfXpW1wEE_mF4cOKvui9X4b9&s=10"
+              alt="Justin Bieber"
             />
-            <h4>Hans Zimmer</h4>
-            <p>Film Score</p>
+            <h4>Justin Bieber</h4>
+            <p>Pop / R&B</p>
           </div>
           <div class="artist-card">
             <img
-              src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=200&fit=crop&q=80"
+              src="https://i.scdn.co/image/ab6761610000101f4a21b4760d2ecb7b0dcdc8da"
               alt="Billie Eilish"
             />
             <h4>Billie Eilish</h4>
@@ -553,7 +684,7 @@
           </div>
           <div class="artist-card">
             <img
-              src="https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?w=200&fit=crop&q=80"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ82hJTfBWcZ9iZ-zgMn-rM0gPGkTbtTOq6Ouy5oNOgs8H_RlNKFO5Bm_I&s=10"
               alt="Kendrick Lamar"
             />
             <h4>Kendrick Lamar</h4>
@@ -561,7 +692,7 @@
           </div>
           <div class="artist-card">
             <img
-              src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=200&fit=crop&q=80"
+              src="data:image/jpeg;base64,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"
               alt="M83"
             />
             <h4>M83</h4>
@@ -1232,50 +1363,322 @@
     <!-- ====================================================================
          PAGE 5: MUSIC AND MOVIE CATEGORIES
          ==================================================================== -->
-    <main id="page-categories" class="main-container page-view">
+    <main
+      id="page-categories"
+      class="main-container page-view section fold-categories"
+    >
       <div class="section-header">
         <h2>Music & Movie Categories</h2>
       </div>
-      <div class="category-grid" style="margin-bottom: 40px">
-        <div class="cat-card cat-pop">
-          <div class="cat-icon">🎵</div>
+
+      <svg
+        width="0"
+        height="0"
+        style="position: absolute; pointer-events: none"
+      >
+        <defs>
+          <linearGradient id="glossWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="55%" stop-color="#f1f5f9" />
+            <stop offset="100%" stop-color="#cbd5e1" />
+          </linearGradient>
+          <linearGradient id="glossGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fef08a" />
+            <stop offset="50%" stop-color="#facc15" />
+            <stop offset="100%" stop-color="#ca8a04" />
+          </linearGradient>
+          <linearGradient id="glossCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#a5f3fc" />
+            <stop offset="50%" stop-color="#22d3ee" />
+            <stop offset="100%" stop-color="#0284c7" />
+          </linearGradient>
+          <filter
+            id="icon3dShadow"
+            x="-25%"
+            y="-25%"
+            width="150%"
+            height="150%"
+          >
+            <feDropShadow
+              dx="0"
+              dy="4"
+              stdDeviation="2.5"
+              flood-color="#000000"
+              flood-opacity="0.45"
+            />
+          </filter>
+        </defs>
+      </svg>
+
+      <div class="category-grid">
+        <!-- POP: 3D Vinyl & Music Note -->
+        <div class="cat-card cat-pop" onclick="showPage('categories')">
+          <div class="cat-top">
+            <div class="cat-icon">
+              <svg class="svg-3d" viewBox="0 0 36 36" fill="none">
+                <circle
+                  cx="15"
+                  cy="19"
+                  r="10"
+                  fill="url(#glossWhite)"
+                  filter="url(#icon3dShadow)"
+                />
+                <circle cx="15" cy="19" r="4" fill="#be185d" />
+                <circle cx="15" cy="19" r="1.5" fill="#ffffff" />
+                <path
+                  d="M23 7V21.5C23 23.4 21.4 25 19.5 25C17.6 25 16 23.4 16 21.5C16 19.6 17.6 18 19.5 18C20.1 18 20.6 18.1 21 18.4V10L29 8V19.5C29 21.4 27.4 23 25.5 23"
+                  stroke="url(#glossGold)"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  filter="url(#icon3dShadow)"
+                />
+              </svg>
+            </div>
+            <span class="cat-type">Music</span>
+          </div>
           <h3>Pop</h3>
-          <p>20 tracks • Chart Hits & Synth-Pop</p>
+          <div class="cat-bottom">
+            <p>20 tracks</p>
+            <span class="cat-arrow">Explore →</span>
+          </div>
         </div>
-        <div class="cat-card cat-rock">
-          <div class="cat-icon">🎸</div>
+
+        <!-- ROCK: 3D Electric Guitar -->
+        <div class="cat-card cat-rock" onclick="showPage('categories')">
+          <div class="cat-top">
+            <div class="cat-icon">
+              <svg class="svg-3d" viewBox="0 0 36 36" fill="none">
+                <path
+                  d="M26.5 5.5L30.5 9.5L28 12L24 8L26.5 5.5Z"
+                  fill="url(#glossGold)"
+                  filter="url(#icon3dShadow)"
+                />
+                <path
+                  d="M25.5 10.5L18.5 17.5"
+                  stroke="url(#glossWhite)"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M19.5 14.5C17.5 12.5 14 13.5 13 15.5C12 17.5 9.5 17.5 8 19C6 21 6.5 25 9.5 28C12.5 31 16.5 31.5 18.5 29.5C20 28 20 25.5 22 24.5C24 23.5 25 20 23 18L19.5 14.5Z"
+                  fill="url(#glossWhite)"
+                  filter="url(#icon3dShadow)"
+                />
+                <circle cx="13.5" cy="23.5" r="2.2" fill="#991b1b" />
+              </svg>
+            </div>
+            <span class="cat-type">Music</span>
+          </div>
           <h3>Rock</h3>
-          <p>33 tracks • Classic & Alternative Rock</p>
+          <div class="cat-bottom">
+            <p>33 tracks</p>
+            <span class="cat-arrow">Explore →</span>
+          </div>
         </div>
-        <div class="cat-card cat-hiphop">
-          <div class="cat-icon">🎧</div>
+
+        <!-- HIP-HOP: 3D Studio Headphones -->
+        <div class="cat-card cat-hiphop" onclick="showPage('categories')">
+          <div class="cat-top">
+            <div class="cat-icon">
+              <svg class="svg-3d" viewBox="0 0 36 36" fill="none">
+                <path
+                  d="M8 20V17C8 11.477 12.477 7 18 7C23.523 7 28 11.477 28 17V20"
+                  stroke="url(#glossWhite)"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                  filter="url(#icon3dShadow)"
+                />
+                <rect
+                  x="6"
+                  y="18"
+                  width="5.5"
+                  height="10"
+                  rx="2.75"
+                  fill="url(#glossGold)"
+                  filter="url(#icon3dShadow)"
+                />
+                <rect
+                  x="24.5"
+                  y="18"
+                  width="5.5"
+                  height="10"
+                  rx="2.75"
+                  fill="url(#glossGold)"
+                  filter="url(#icon3dShadow)"
+                />
+                <path
+                  d="M14 28H22"
+                  stroke="url(#glossWhite)"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  opacity="0.7"
+                />
+              </svg>
+            </div>
+            <span class="cat-type">Music</span>
+          </div>
           <h3>Hip-Hop</h3>
-          <p>28 tracks • Rap, Beats & Trap</p>
+          <div class="cat-bottom">
+            <p>28 tracks</p>
+            <span class="cat-arrow">Explore →</span>
+          </div>
         </div>
-        <div class="cat-card cat-action">
-          <div class="cat-icon">💥</div>
+
+        <!-- ACTION: 3D Clapperboard & Bolt -->
+        <div class="cat-card cat-action" onclick="showPage('categories')">
+          <div class="cat-top">
+            <div class="cat-icon">
+              <svg class="svg-3d" viewBox="0 0 36 36" fill="none">
+                <rect
+                  x="7"
+                  y="13"
+                  width="22"
+                  height="15"
+                  rx="3"
+                  fill="url(#glossWhite)"
+                  filter="url(#icon3dShadow)"
+                />
+                <path
+                  d="M7 11.5C7 10.1 8.1 9 9.5 9H26.5C27.9 9 29 10.1 29 11.5V14H7V11.5Z"
+                  fill="url(#glossCyan)"
+                />
+                <path
+                  d="M19.5 16L15.5 21H19L17.5 26L22.5 20.5H19L19.5 16Z"
+                  fill="#0369a1"
+                />
+              </svg>
+            </div>
+            <span class="cat-type">Movie</span>
+          </div>
           <h3>Action</h3>
-          <p>110 movies • Blockbusters & Thrillers</p>
+          <div class="cat-bottom">
+            <p>110 movies</p>
+            <span class="cat-arrow">Explore →</span>
+          </div>
         </div>
-        <div class="cat-card cat-comedy">
-          <div class="cat-icon">😂</div>
+
+        <!-- COMEDY: 3D Spotlight & Laughing Mask -->
+        <div class="cat-card cat-comedy" onclick="showPage('categories')">
+          <div class="cat-top">
+            <div class="cat-icon">
+              <svg class="svg-3d" viewBox="0 0 36 36" fill="none">
+                <path
+                  d="M9 8H27V18C27 23.5 23 28 18 29.5C13 28 9 23.5 9 18V8Z"
+                  fill="url(#glossWhite)"
+                  filter="url(#icon3dShadow)"
+                />
+                <path
+                  d="M13 15.5C13.7 14.3 15.3 14.3 16 15.5"
+                  stroke="#854d0e"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M20 15.5C20.7 14.3 22.3 14.3 23 15.5"
+                  stroke="#854d0e"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M13.5 20.5C14.5 23.5 21.5 23.5 22.5 20.5H13.5Z"
+                  fill="#854d0e"
+                />
+              </svg>
+            </div>
+            <span class="cat-type">Movie</span>
+          </div>
           <h3>Comedy</h3>
-          <p>22 movies • Stand-up & Satire</p>
+          <div class="cat-bottom">
+            <p>22 movies</p>
+            <span class="cat-arrow">Explore →</span>
+          </div>
         </div>
-        <div class="cat-card cat-horror">
-          <div class="cat-icon">👻</div>
+
+        <!-- HORROR: 3D Crystal Skull / Phantom -->
+        <div class="cat-card cat-horror" onclick="showPage('categories')">
+          <div class="cat-top">
+            <div class="cat-icon">
+              <svg class="svg-3d" viewBox="0 0 36 36" fill="none">
+                <path
+                  d="M18 7C12.5 7 8.5 11 8.5 16.2C8.5 19.3 10.1 21.8 12.5 23.1V26.5C12.5 27.6 13.4 28.5 14.5 28.5H21.5C22.6 28.5 23.5 27.6 23.5 26.5V23.1C25.9 21.8 27.5 19.3 27.5 16.2C27.5 11 23.5 7 18 7Z"
+                  fill="url(#glossWhite)"
+                  filter="url(#icon3dShadow)"
+                />
+                <circle cx="14.5" cy="16.5" r="2.3" fill="#4c1d95" />
+                <circle cx="21.5" cy="16.5" r="2.3" fill="#4c1d95" />
+                <path
+                  d="M16 24.5V27.5M18 24.5V27.5M20 24.5V27.5"
+                  stroke="#4c1d95"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <span class="cat-type">Movie</span>
+          </div>
           <h3>Horror</h3>
-          <p>30 movies • Supernatural & Slasher</p>
+          <div class="cat-bottom">
+            <p>30 movies</p>
+            <span class="cat-arrow">Explore →</span>
+          </div>
         </div>
-        <div class="cat-card cat-romance">
-          <div class="cat-icon">💖</div>
+
+        <!-- ROMANCE: 3D Sculpted Crystal Heart -->
+        <div class="cat-card cat-romance" onclick="showPage('categories')">
+          <div class="cat-top">
+            <div class="cat-icon">
+              <svg class="svg-3d" viewBox="0 0 36 36" fill="none">
+                <path
+                  d="M18 29.5C18 29.5 7 22.5 7 14.2C7 10.4 9.9 7.5 13.5 7.5C15.7 7.5 17.5 8.6 18 10.2C18.5 8.6 20.3 7.5 22.5 7.5C26.1 7.5 29 10.4 29 14.2C29 22.5 18 29.5 18 29.5Z"
+                  fill="url(#glossWhite)"
+                  filter="url(#icon3dShadow)"
+                />
+                <path
+                  d="M11.5 12.5C11.5 11.2 12.5 10.2 13.8 10.2"
+                  stroke="#fda4af"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <span class="cat-type">Movie</span>
+          </div>
           <h3>Romance</h3>
-          <p>20 movies • Love Stories & Musicals</p>
+          <div class="cat-bottom">
+            <p>20 movies</p>
+            <span class="cat-arrow">Explore →</span>
+          </div>
         </div>
-        <div class="cat-card cat-drama">
-          <div class="cat-icon">🎭</div>
+
+        <!-- DRAMA: 3D Cinema Award Star / Reel -->
+        <div class="cat-card cat-drama" onclick="showPage('categories')">
+          <div class="cat-top">
+            <div class="cat-icon">
+              <svg class="svg-3d" viewBox="0 0 36 36" fill="none">
+                <path
+                  d="M18 6.5L21.3 13.2L28.7 14.3L23.3 19.5L24.6 26.8L18 23.3L11.4 26.8L12.7 19.5L7.3 14.3L14.7 13.2L18 6.5Z"
+                  fill="url(#glossGold)"
+                  filter="url(#icon3dShadow)"
+                />
+                <rect
+                  x="11"
+                  y="28.5"
+                  width="14"
+                  height="3"
+                  rx="1.5"
+                  fill="url(#glossWhite)"
+                  filter="url(#icon3dShadow)"
+                />
+              </svg>
+            </div>
+            <span class="cat-type">Movie</span>
+          </div>
           <h3>Drama</h3>
-          <p>32 movies • Award-Winning Cinema</p>
+          <div class="cat-bottom">
+            <p>32 movies</p>
+            <span class="cat-arrow">Explore →</span>
+          </div>
         </div>
       </div>
     </main>
@@ -1390,6 +1793,14 @@
     </footer>
 
     <script>
+      function toggleMenu(button) {
+        const nav = document.getElementById("navLinks");
+        const isOpen = nav.classList.toggle("open");
+        if (button) {
+          button.setAttribute("aria-expanded", String(isOpen));
+        }
+      }
+
       function showPage(pageId, linkEl) {
         document.querySelectorAll(".page-view").forEach((page) => {
           page.classList.remove("active");
@@ -1407,6 +1818,14 @@
           );
           if (matchingLink) matchingLink.classList.add("active");
         }
+
+        const nav = document.getElementById("navLinks");
+        const toggle = document.querySelector(".menu-toggle");
+        if (nav && nav.classList.contains("open")) {
+          nav.classList.remove("open");
+          if (toggle) toggle.setAttribute("aria-expanded", "false");
+        }
+
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
     </script>

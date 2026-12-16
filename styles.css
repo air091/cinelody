@@ -88,7 +88,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
-  padding: 14px 20px;
+  padding: 12px 16px;
 }
 
 .nav-container {
@@ -97,28 +97,72 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .logo {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #ffffff;
-  font-size: 18px;
+  flex-shrink: 0;
+  user-select: none;
 }
 
-.logo-icon {
-  font-size: 20px;
+.logo-mark {
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.35));
+}
+
+.logo-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 1;
+}
+
+.logo-cine {
+  font-family: "Alex Brush", cursive;
+  font-size: 32px;
+  font-weight: 400;
   color: #00e5ff;
+  letter-spacing: 0.5px;
+  margin-right: 1px;
+}
+
+.logo-lody {
+  font-family: "Archivo Black", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+}
+
+.menu-toggle {
+  display: none;
+  background-color: #1f2937;
+  color: #ffffff;
+  border: 1px solid #374151;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.search-box {
+  flex: 1 1 200px;
+  max-width: 260px;
+  min-width: 0;
 }
 
 .search-box input {
   background-color: #1f2937;
   border: 1px solid #374151;
   border-radius: 6px;
-  padding: 8px 16px;
+  padding: 8px 14px;
   color: #ffffff;
-  width: 240px;
+  width: 100%;
   font-size: 14px;
 }
 
@@ -129,6 +173,8 @@ body {
 
 .nav-links {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 18px;
 }
 
@@ -137,6 +183,7 @@ body {
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
+  white-space: nowrap;
   transition: color 0.2s;
 }
 
@@ -148,7 +195,8 @@ body {
 .nav-user {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
 .premium-btn {
@@ -156,9 +204,10 @@ body {
   color: #0b0f19;
   border: none;
   border-radius: 20px;
-  padding: 6px 16px;
+  padding: 6px 14px;
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -167,68 +216,332 @@ body {
   height: 36px;
   border-radius: 50%;
   object-fit: cover;
+  display: block;
 }
 
 /* ==========================================================================
-   HERO BANNER
+   HERO BANNER (RE-DESIGNED SPLIT LAYOUT)
    ========================================================================== */
 .hero-section {
   background-image:
-    linear-gradient(rgba(11, 15, 25, 0.4), rgba(11, 15, 25, 0.9)),
+    linear-gradient(rgba(11, 15, 25, 0.65), rgba(11, 15, 25, 0.95)),
     url("https://images.unsplash.com/photo-1534447677768-be436bb09401?w=1200&q=80");
   background-size: cover;
   background-position: center;
   border-radius: 12px;
-  padding: 68px 40px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 40px;
   margin-top: 10px;
   margin-bottom: 32px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
 }
 
-.hero-tag {
-  background-color: rgba(0, 229, 255, 0.15);
-  color: #00e5ff;
-  padding: 4px 10px;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.hero-content h1 {
-  font-size: 32px;
-  margin: 15px 0;
-  line-height: 1.2;
-  color: #ffffff;
-}
-
-.hero-subtitle {
-  color: #9ca3af;
-  margin-bottom: 20px;
-  max-width: 600px;
-}
-
-.hero-meta {
-  display: flex;
-  gap: 10px;
+.hero-container-split {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
   align-items: center;
-  margin-bottom: 25px;
 }
 
-.rating {
-  color: #fbbf24;
-  font-weight: bold;
+/* Left Showcase Area */
+.hero-media-showcase {
+  position: relative;
+  width: 100%;
 }
 
-.badge {
-  background-color: rgba(255, 255, 255, 0.1);
+/* ==========================================================================
+   GLASSMORPHISM FLOATING CARDS
+   ========================================================================== */
+.hero-media-card {
+  display: flex;
+  gap: 20px;
+  /* Translucent glass gradient instead of dark solid tint */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  /* Specular glass rim */
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 1px solid rgba(255, 255, 255, 0.32);
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+  position: relative;
+}
+
+.hero-media-card:hover {
+  transform: translateY(-4px);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(0, 229, 255, 0.06) 100%
+  );
+  border-color: rgba(0, 229, 255, 0.55);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.55),
+    0 0 24px rgba(0, 229, 255, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+.hero-movie-poster {
+  flex-shrink: 0;
+  width: 120px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.hero-movie-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-movie-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.hero-card-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: #00e5ff;
+  letter-spacing: 1.5px;
+  background: rgba(0, 229, 255, 0.12);
   padding: 3px 8px;
   border-radius: 4px;
-  font-size: 12px;
+  width: max-content;
 }
 
-.hero-buttons {
+.hero-movie-details h3 {
+  font-size: 20px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.hero-card-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.hero-card-desc {
+  font-size: 13px;
+  color: #9ca3af;
+  line-height: 1.4;
+}
+
+.hero-movie-details .btn-sm {
+  padding: 6px 14px;
+  font-size: 12px;
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.click-hint {
+  font-size: 11px;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+/* Floating Music Glass Card */
+.hero-music-floating {
+  position: absolute;
+  bottom: -24px;
+  right: -12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* Slightly higher contrast glass since it overlaps the movie card */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(15, 23, 42, 0.45) 100%
+  );
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.28);
+  max-width: 310px;
+  z-index: 5;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.hero-music-floating:hover {
+  transform: translateY(-3px) scale(1.02);
+  border-color: rgba(0, 229, 255, 0.65);
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.6),
+    0 0 20px rgba(0, 229, 255, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.music-mini-thumb {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.music-mini-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-play-btn {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #00e5ff;
+  border: none;
+  color: #0b0f19;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.music-mini-info h4 {
+  font-size: 13px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.music-mini-info p {
+  font-size: 11px;
+  color: #00e5ff;
+  margin: 0;
+}
+
+.hero-music-tag {
+  font-size: 8px;
+  font-weight: 700;
+  color: #9ca3af;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.hero-slide-indicators {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 36px;
+}
+
+.hero-slide-indicators .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.hero-slide-indicators .dot.active {
+  background: #00e5ff;
+  box-shadow: 0 0 6px #00e5ff;
+}
+
+.indicator-label {
+  font-size: 11px;
+  color: #6b7280;
+  margin-left: 8px;
+}
+
+/* Right Summary Content */
+.hero-summary-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero-brand-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-logo-text {
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 1;
+}
+
+.hero-sub-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #00e5ff;
+  letter-spacing: 1.5px;
+}
+
+.hero-summary-content h2 {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  margin: 0;
+}
+
+.summary-text {
+  font-size: 14px;
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+.hero-action-buttons {
   display: flex;
   gap: 15px;
+  margin-top: 10px;
+}
+
+/* Responsive adjust for hero section */
+@media (max-width: 900px) {
+  .hero-section {
+    padding: 30px 20px;
+  }
+  .hero-container-split {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .hero-music-floating {
+    position: relative;
+    bottom: 0;
+    right: 0;
+    margin-top: 16px;
+    max-width: 100%;
+  }
+  .hero-slide-indicators {
+    margin-top: 16px;
+  }
 }
 
 /* ==========================================================================
@@ -815,6 +1128,28 @@ body {
   .above-the-fold {
     min-height: auto;
   }
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    order: 4;
+    padding-top: 10px;
+    border-top: 1px solid #1f2937;
+    gap: 10px;
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .nav-links a {
+    width: 100%;
+    padding: 6px 0;
+  }
   .category-grid,
   .catalog-grid-4 {
     grid-template-columns: repeat(2, 1fr);
@@ -830,8 +1165,14 @@ body {
 }
 
 @media (max-width: 600px) {
-  .nav-links {
-    display: none;
+  .search-box {
+    order: 3;
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+  .premium-btn {
+    padding: 6px 10px;
+    font-size: 12px;
   }
   .music-grid,
   .movie-grid,
