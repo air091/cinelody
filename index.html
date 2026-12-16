@@ -109,10 +109,89 @@
             >
           </div>
 
+          <!-- Shared 3D SVG Gradients & Drop Shadows -->
+          <svg
+            width="0"
+            height="0"
+            style="position: absolute; pointer-events: none"
+          >
+            <defs>
+              <linearGradient
+                id="glossWhite"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="55%" stop-color="#f1f5f9" />
+                <stop offset="100%" stop-color="#cbd5e1" />
+              </linearGradient>
+              <linearGradient
+                id="glossGold"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="50%" stop-color="#facc15" />
+                <stop offset="100%" stop-color="#ca8a04" />
+              </linearGradient>
+              <linearGradient
+                id="glossCyan"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop offset="0%" stop-color="#a5f3fc" />
+                <stop offset="50%" stop-color="#22d3ee" />
+                <stop offset="100%" stop-color="#0284c7" />
+              </linearGradient>
+              <filter
+                id="icon3dShadow"
+                x="-25%"
+                y="-25%"
+                width="150%"
+                height="150%"
+              >
+                <feDropShadow
+                  dx="0"
+                  dy="4"
+                  stdDeviation="2.5"
+                  flood-color="#000000"
+                  flood-opacity="0.45"
+                />
+              </filter>
+            </defs>
+          </svg>
+
           <div class="category-grid">
+            <!-- POP: 3D Vinyl & Music Note -->
             <div class="cat-card cat-pop" onclick="showPage('categories')">
               <div class="cat-top">
-                <div class="cat-icon">🎵</div>
+                <div class="cat-icon">
+                  <svg class="svg-3d" viewBox="0 0 36 36" fill="none">
+                    <circle
+                      cx="15"
+                      cy="19"
+                      r="10"
+                      fill="url(#glossWhite)"
+                      filter="url(#icon3dShadow)"
+                    />
+                    <circle cx="15" cy="19" r="4" fill="#be185d" />
+                    <circle cx="15" cy="19" r="1.5" fill="#ffffff" />
+                    <path
+                      d="M23 7V21.5C23 23.4 21.4 25 19.5 25C17.6 25 16 23.4 16 21.5C16 19.6 17.6 18 19.5 18C20.1 18 20.6 18.1 21 18.4V10L29 8V19.5C29 21.4 27.4 23 25.5 23"
+                      stroke="url(#glossGold)"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      filter="url(#icon3dShadow)"
+                    />
+                  </svg>
+                </div>
                 <span class="cat-type">Music</span>
               </div>
               <h3>Pop</h3>
@@ -122,9 +201,30 @@
               </div>
             </div>
 
+            <!-- ROCK: 3D Electric Guitar -->
             <div class="cat-card cat-rock" onclick="showPage('categories')">
               <div class="cat-top">
-                <div class="cat-icon">🎸</div>
+                <div class="cat-icon">
+                  <svg class="svg-3d" viewBox="0 0 36 36" fill="none">
+                    <path
+                      d="M26.5 5.5L30.5 9.5L28 12L24 8L26.5 5.5Z"
+                      fill="url(#glossGold)"
+                      filter="url(#icon3dShadow)"
+                    />
+                    <path
+                      d="M25.5 10.5L18.5 17.5"
+                      stroke="url(#glossWhite)"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M19.5 14.5C17.5 12.5 14 13.5 13 15.5C12 17.5 9.5 17.5 8 19C6 21 6.5 25 9.5 28C12.5 31 16.5 31.5 18.5 29.5C20 28 20 25.5 22 24.5C24 23.5 25 20 23 18L19.5 14.5Z"
+                      fill="url(#glossWhite)"
+                      filter="url(#icon3dShadow)"
+                    />
+                    <circle cx="13.5" cy="23.5" r="2.2" fill="#991b1b" />
+                  </svg>
+                </div>
                 <span class="cat-type">Music</span>
               </div>
               <h3>Rock</h3>
@@ -134,9 +234,45 @@
               </div>
             </div>
 
+            <!-- HIP-HOP: 3D Studio Headphones -->
             <div class="cat-card cat-hiphop" onclick="showPage('categories')">
               <div class="cat-top">
-                <div class="cat-icon">🎧</div>
+                <div class="cat-icon">
+                  <svg class="svg-3d" viewBox="0 0 36 36" fill="none">
+                    <path
+                      d="M8 20V17C8 11.477 12.477 7 18 7C23.523 7 28 11.477 28 17V20"
+                      stroke="url(#glossWhite)"
+                      stroke-width="3.5"
+                      stroke-linecap="round"
+                      filter="url(#icon3dShadow)"
+                    />
+                    <rect
+                      x="6"
+                      y="18"
+                      width="5.5"
+                      height="10"
+                      rx="2.75"
+                      fill="url(#glossGold)"
+                      filter="url(#icon3dShadow)"
+                    />
+                    <rect
+                      x="24.5"
+                      y="18"
+                      width="5.5"
+                      height="10"
+                      rx="2.75"
+                      fill="url(#glossGold)"
+                      filter="url(#icon3dShadow)"
+                    />
+                    <path
+                      d="M14 28H22"
+                      stroke="url(#glossWhite)"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      opacity="0.7"
+                    />
+                  </svg>
+                </div>
                 <span class="cat-type">Music</span>
               </div>
               <h3>Hip-Hop</h3>
@@ -146,9 +282,30 @@
               </div>
             </div>
 
+            <!-- ACTION: 3D Clapperboard & Bolt -->
             <div class="cat-card cat-action" onclick="showPage('categories')">
               <div class="cat-top">
-                <div class="cat-icon">💥</div>
+                <div class="cat-icon">
+                  <svg class="svg-3d" viewBox="0 0 36 36" fill="none">
+                    <rect
+                      x="7"
+                      y="13"
+                      width="22"
+                      height="15"
+                      rx="3"
+                      fill="url(#glossWhite)"
+                      filter="url(#icon3dShadow)"
+                    />
+                    <path
+                      d="M7 11.5C7 10.1 8.1 9 9.5 9H26.5C27.9 9 29 10.1 29 11.5V14H7V11.5Z"
+                      fill="url(#glossCyan)"
+                    />
+                    <path
+                      d="M19.5 16L15.5 21H19L17.5 26L22.5 20.5H19L19.5 16Z"
+                      fill="#0369a1"
+                    />
+                  </svg>
+                </div>
                 <span class="cat-type">Movie</span>
               </div>
               <h3>Action</h3>
@@ -158,9 +315,34 @@
               </div>
             </div>
 
+            <!-- COMEDY: 3D Spotlight & Laughing Mask -->
             <div class="cat-card cat-comedy" onclick="showPage('categories')">
               <div class="cat-top">
-                <div class="cat-icon">😂</div>
+                <div class="cat-icon">
+                  <svg class="svg-3d" viewBox="0 0 36 36" fill="none">
+                    <path
+                      d="M9 8H27V18C27 23.5 23 28 18 29.5C13 28 9 23.5 9 18V8Z"
+                      fill="url(#glossWhite)"
+                      filter="url(#icon3dShadow)"
+                    />
+                    <path
+                      d="M13 15.5C13.7 14.3 15.3 14.3 16 15.5"
+                      stroke="#854d0e"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M20 15.5C20.7 14.3 22.3 14.3 23 15.5"
+                      stroke="#854d0e"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M13.5 20.5C14.5 23.5 21.5 23.5 22.5 20.5H13.5Z"
+                      fill="#854d0e"
+                    />
+                  </svg>
+                </div>
                 <span class="cat-type">Movie</span>
               </div>
               <h3>Comedy</h3>
@@ -170,9 +352,26 @@
               </div>
             </div>
 
+            <!-- HORROR: 3D Crystal Skull / Phantom -->
             <div class="cat-card cat-horror" onclick="showPage('categories')">
               <div class="cat-top">
-                <div class="cat-icon">👻</div>
+                <div class="cat-icon">
+                  <svg class="svg-3d" viewBox="0 0 36 36" fill="none">
+                    <path
+                      d="M18 7C12.5 7 8.5 11 8.5 16.2C8.5 19.3 10.1 21.8 12.5 23.1V26.5C12.5 27.6 13.4 28.5 14.5 28.5H21.5C22.6 28.5 23.5 27.6 23.5 26.5V23.1C25.9 21.8 27.5 19.3 27.5 16.2C27.5 11 23.5 7 18 7Z"
+                      fill="url(#glossWhite)"
+                      filter="url(#icon3dShadow)"
+                    />
+                    <circle cx="14.5" cy="16.5" r="2.3" fill="#4c1d95" />
+                    <circle cx="21.5" cy="16.5" r="2.3" fill="#4c1d95" />
+                    <path
+                      d="M16 24.5V27.5M18 24.5V27.5M20 24.5V27.5"
+                      stroke="#4c1d95"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
                 <span class="cat-type">Movie</span>
               </div>
               <h3>Horror</h3>
@@ -182,9 +381,24 @@
               </div>
             </div>
 
+            <!-- ROMANCE: 3D Sculpted Crystal Heart -->
             <div class="cat-card cat-romance" onclick="showPage('categories')">
               <div class="cat-top">
-                <div class="cat-icon">💖</div>
+                <div class="cat-icon">
+                  <svg class="svg-3d" viewBox="0 0 36 36" fill="none">
+                    <path
+                      d="M18 29.5C18 29.5 7 22.5 7 14.2C7 10.4 9.9 7.5 13.5 7.5C15.7 7.5 17.5 8.6 18 10.2C18.5 8.6 20.3 7.5 22.5 7.5C26.1 7.5 29 10.4 29 14.2C29 22.5 18 29.5 18 29.5Z"
+                      fill="url(#glossWhite)"
+                      filter="url(#icon3dShadow)"
+                    />
+                    <path
+                      d="M11.5 12.5C11.5 11.2 12.5 10.2 13.8 10.2"
+                      stroke="#fda4af"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
                 <span class="cat-type">Movie</span>
               </div>
               <h3>Romance</h3>
@@ -194,9 +408,27 @@
               </div>
             </div>
 
+            <!-- DRAMA: 3D Cinema Award Star / Reel -->
             <div class="cat-card cat-drama" onclick="showPage('categories')">
               <div class="cat-top">
-                <div class="cat-icon">🎭</div>
+                <div class="cat-icon">
+                  <svg class="svg-3d" viewBox="0 0 36 36" fill="none">
+                    <path
+                      d="M18 6.5L21.3 13.2L28.7 14.3L23.3 19.5L24.6 26.8L18 23.3L11.4 26.8L12.7 19.5L7.3 14.3L14.7 13.2L18 6.5Z"
+                      fill="url(#glossGold)"
+                      filter="url(#icon3dShadow)"
+                    />
+                    <rect
+                      x="11"
+                      y="28.5"
+                      width="14"
+                      height="3"
+                      rx="1.5"
+                      fill="url(#glossWhite)"
+                      filter="url(#icon3dShadow)"
+                    />
+                  </svg>
+                </div>
                 <span class="cat-type">Movie</span>
               </div>
               <h3>Drama</h3>
@@ -209,7 +441,7 @@
         </section>
       </div>
 
-      <!-- BELOW THE FOLD: TRENDING MUSIC & FEATURED RELEASES -->
+      <!-- BELOW THE FOLD: TRENDING MUSIC & FEATURED RELEASES (Homepage Top 5) -->
       <section class="section">
         <div class="section-header">
           <h2>Trending Music & Featured Releases</h2>
@@ -222,63 +454,66 @@
           <div class="music-card">
             <div class="music-thumb">
               <img
-                src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300&fit=crop&q=80"
-                alt="After Hours"
+                src="https://imgs.search.brave.com/GY7QG8_qd3nUdoS5Xqs4oEZt5ATrfyb9ghq97yTvdw4/rs:fit:500:0:0:0/g:ce/aHR0cHM6Ly91cGxv/YWQud2lraW1lZGlh/Lm9yZy93aWtpcGVk/aWEvZW4vdGh1bWIv/ZS9lNi9UaGVfV2Vl/a25kXy1fQmxpbmRp/bmdfTGlnaHRzLnBu/Zy81MDBweC1UaGVf/V2Vla25kXy1fQmxp/bmRpbmdfTGlnaHRz/LnBuZw"
+                alt="Blinding Lights"
               />
               <button class="play-btn">▶</button>
             </div>
-            <h4>After Hours</h4>
+            <h4>Blinding Lights</h4>
             <p class="artist">The Weeknd</p>
-            <span class="music-plays">25k plays • 3:23</span>
+            <span class="music-plays">45k plays • 3:20</span>
           </div>
 
           <div class="music-card">
             <div class="music-thumb">
               <img
                 src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&fit=crop&q=80"
-                alt="Midnight City"
+                alt="Stop the Wedding"
               />
               <button class="play-btn">▶</button>
             </div>
-            <h4>Midnight City</h4>
-            <p class="artist">M83</p>
-            <span class="music-plays">21k plays • 3:35</span>
+            <h4>Stop the Wedding</h4>
+            <p class="artist">Ashe</p>
+            <span class="music-plays">19k plays • 3:18</span>
           </div>
+
           <div class="music-card">
             <div class="music-thumb">
               <img
                 src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=300&fit=crop&q=80"
-                alt="HIT ME HARD AND SOFT"
+                alt="Babydoll"
               />
               <button class="play-btn">▶</button>
             </div>
-            <h4>HIT ME HARD AND SOFT</h4>
-            <p class="artist">Billie Eilish</p>
-            <span class="music-plays">31k plays • 4:12</span>
+            <h4>Babydoll</h4>
+            <p class="artist">Jamie Miller</p>
+            <span class="music-plays">24k plays • 3:15</span>
           </div>
+
           <div class="music-card">
             <div class="music-thumb">
               <img
                 src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=300&fit=crop&q=80"
-                alt="Dune Soundtrack"
+                alt="Just the Way You Are"
               />
               <button class="play-btn">▶</button>
             </div>
-            <h4>Dune: Part Two OST</h4>
-            <p class="artist">Hans Zimmer</p>
-            <span class="music-plays">23k plays • 23:35</span>
+            <h4>Just the Way You Are</h4>
+            <p class="artist">Bruno Mars</p>
+            <span class="music-plays">39k plays • 3:40</span>
           </div>
+
           <div class="music-card">
             <div class="music-thumb">
               <img
                 src="https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?w=300&fit=crop&q=80"
-                alt="Mr. Morale"
+                alt="Sorry"
               />
               <button class="play-btn">▶</button>
             </div>
-            <h4>Mr. Morale</h4>
-            <p class="artist">Kendrick Lamar</p>
-            <span class="music-plays">18k plays • 2:45</span>
+            <h4>Sorry</h4>
+            <p class="artist">Justin Bieber</p>
+            <span class="music-plays">36k plays • 3:20</span>
           </div>
         </div>
       </section>
@@ -294,7 +529,7 @@
         <div class="artist-grid">
           <div class="artist-card">
             <img
-              src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=200&fit=crop&q=80"
+              src="https://imgs.search.brave.com/GY7QG8_qd3nUdoS5Xqs4oEZt5ATrfyb9ghq97yTvdw4/rs:fit:500:0:0:0/g:ce/aHR0cHM6Ly91cGxv/YWQud2lraW1lZGlh/Lm9yZy93aWtpcGVk/aWEvZW4vdGh1bWIv/ZS9lNi9UaGVfV2Vl/a25kXy1fQmxpbmRp/bmdfTGlnaHRzLnBu/Zy81MDBweC1UaGVf/V2Vla25kXy1fQmxp/bmRpbmdfTGlnaHRz/LnBuZw"
               alt="The Weeknd"
             />
             <h4>The Weeknd</h4>
@@ -347,7 +582,7 @@
         <div class="movie-grid">
           <div class="movie-card" onclick="showPage('details')">
             <img
-              src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=300&h=450&fit=crop&q=80"
+              src="https://imgs.search.brave.com/eI0_P3zUr4qW4s_g3twNpWXTxQhJXvfIVX9F18nAz3I/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/cGVhY29ja3R2LmNv/bS9kYW0vZ3Jvd3Ro/L2Fzc2V0cy9DYW1w/YWlnbi9QMS9vcHBl/bmhlaW1lci9vcHBl/bmhlaW1lci12ZXJ0/aWNhbC1rZXktYXJ0/LmpwZz9kb3duc2l6/ZT0zODQwOiomb3V0/cHV0LWZvcm1hdD13/ZWJwJm91dHB1dC1x/dWFsaXR5PTc1"
               alt="Oppenheimer"
               class="movie-poster"
             />
@@ -364,7 +599,7 @@
           </div>
           <div class="movie-card" onclick="showPage('details')">
             <img
-              src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=300&h=450&fit=crop&q=80"
+              src="https://imgs.search.brave.com/fR-YGSyYJ3dzFa8AxXRNBx9uh0h5DSf4bSUuWvMgf-s/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlLzg3alpFVnA0/Rlc2R3dUeDU2bWJi/cUlRUUY3NS5qcGc"
               alt="Dune: Part Two"
               class="movie-poster"
             />
@@ -381,7 +616,7 @@
           </div>
           <div class="movie-card" onclick="showPage('details')">
             <img
-              src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=300&h=450&fit=crop&q=80"
+              src="https://imgs.search.brave.com/BszAY1_uVhejso4djD5-rq71qIG84R-7lLn1Lk_v8rE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jYW52/YXMtbGIudHViaXR2/LmNvbS9vcHRzLzJn/dFZ1VV9CR3ZYcmpB/PT0vYmE4YTI5NWUt/NTUyZi00NzYxLTk5/YjgtY2VjNzE2NDM2/NTUyL0NKZ0RFTWNF/T2dVeExqRXVPUT09"
               alt="EEAAO"
               class="movie-poster"
             />
@@ -398,7 +633,7 @@
           </div>
           <div class="movie-card" onclick="showPage('details')">
             <img
-              src="https://images.unsplash.com/photo-1635805737707-575885ab0820?w=300&h=450&fit=crop&q=80"
+              src="https://imgs.search.brave.com/210pmfSFAP-nPNpTJZKLuBnqKFlFn6PlCgbTF127DQ8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90aHVt/Yi53aWtpbWVkaWEu/b3JnL3dpa2lwZWRp/YS9lbi90aHVtYi9i/L2I0L1NwaWRlci1N/YW4tX0Fjcm9zc190/aGVfU3BpZGVyLVZl/cnNlX3Bvc3Rlci5q/cGcvMjUwcHgtU3Bp/ZGVyLU1hbi1fQWNy/b3NzX3RoZV9TcGlk/ZXItVmVyc2VfcG9z/dGVyLmpwZz91dG1f/c291cmNlPWVuLndp/a2lwZWRpYS5vcmcm/dXRtX2NhbXBhaWdu/PXBhcnNlciZ1dG1f/Y29udGVudD10aHVt/Ym5haWw"
               alt="Spider-Man"
               class="movie-poster"
             />
@@ -415,7 +650,7 @@
           </div>
           <div class="movie-card" onclick="showPage('details')">
             <img
-              src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=300&h=450&fit=crop&q=80"
+              src="https://imgs.search.brave.com/bmMNQ6iEXzcZuRkn0AZS6tI3Kv298BGysnBep9dk_cU/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL0EwRkJVd2Vp/YmlBV21VUmtLOTgw/akVOQXZkVS5qcGc"
               alt="The Batman"
               class="movie-poster"
             />
@@ -443,7 +678,7 @@
           <div class="quick-peek-box">
             <div class="peek-poster">
               <img
-                src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=200&h=300&fit=crop&q=80"
+                src="https://imgs.search.brave.com/fR-YGSyYJ3dzFa8AxXRNBx9uh0h5DSf4bSUuWvMgf-s/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlLzg3alpFVnA0/Rlc2R3dUeDU2bWJi/cUlRUUY3NS5qcGc"
                 alt="Dune"
               />
             </div>
@@ -484,7 +719,7 @@
             <div class="mini-list">
               <div class="mini-item">
                 <img
-                  src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=80&fit=crop&q=80"
+                  src="https://imgs.search.brave.com/eI0_P3zUr4qW4s_g3twNpWXTxQhJXvfIVX9F18nAz3I/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/cGVhY29ja3R2LmNv/bS9kYW0vZ3Jvd3Ro/L2Fzc2V0cy9DYW1w/YWlnbi9QMS9vcHBl/bmhlaW1lci9vcHBl/bmhlaW1lci12ZXJ0/aWNhbC1rZXktYXJ0/LmpwZz9kb3duc2l6/ZT0zODQwOiomb3V0/cHV0LWZvcm1hdD13/ZWJwJm91dHB1dC1x/dWFsaXR5PTc1"
                   alt="Oppenheimer"
                 />
                 <div>
@@ -494,7 +729,7 @@
               </div>
               <div class="mini-item">
                 <img
-                  src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=80&fit=crop&q=80"
+                  src="https://imgs.search.brave.com/BszAY1_uVhejso4djD5-rq71qIG84R-7lLn1Lk_v8rE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jYW52/YXMtbGIudHViaXR2/LmNvbS9vcHRzLzJn/dFZ1VV9CR3ZYcmpB/PT0vYmE4YTI5NWUt/NTUyZi00NzYxLTk5/YjgtY2VjNzE2NDM2/NTUyL0NKZ0RFTWNF/T2dVeExqRXVPUT09"
                   alt="EEAAO"
                 />
                 <div>
@@ -509,21 +744,21 @@
               <div class="mini-item">
                 <img
                   src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=80&fit=crop&q=80"
-                  alt="The Weeknd"
+                  alt="Blinding Lights"
                 />
                 <div>
-                  <h5>After Hours</h5>
+                  <h5>Blinding Lights</h5>
                   <p>The Weeknd ❤️</p>
                 </div>
               </div>
               <div class="mini-item">
                 <img
-                  src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=80&fit=crop&q=80"
-                  alt="M83"
+                  src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=80&fit=crop&q=80"
+                  alt="Snooze"
                 />
                 <div>
-                  <h5>Midnight City</h5>
-                  <p>M83 ❤️</p>
+                  <h5>Snooze</h5>
+                  <p>SZA ❤️</p>
                 </div>
               </div>
             </div>
@@ -540,150 +775,174 @@
         <h2>Music Library (12 Featured Tracks)</h2>
         <span class="badge">All Genres</span>
       </div>
+
       <div class="catalog-grid-4">
+        <!-- 1 -->
         <div class="music-card">
           <div class="music-thumb">
             <img
-              src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300&fit=crop&q=80"
-              alt="After Hours"
-            />
-            <button class="play-btn">▶</button>
-          </div>
-          <h4>After Hours</h4>
-          <p class="artist">The Weeknd</p>
-          <span class="music-plays">Pop / R&B • Mar 20, 2020</span>
-        </div>
-        <div class="music-card">
-          <div class="music-thumb">
-            <img
-              src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&fit=crop&q=80"
-              alt="Midnight City"
-            />
-            <button class="play-btn">▶</button>
-          </div>
-          <h4>Midnight City</h4>
-          <p class="artist">M83</p>
-          <span class="music-plays">Electronic • Aug 16, 2011</span>
-        </div>
-        <div class="music-card">
-          <div class="music-thumb">
-            <img
-              src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=300&fit=crop&q=80"
-              alt="BIRDS OF A FEATHER"
-            />
-            <button class="play-btn">▶</button>
-          </div>
-          <h4>BIRDS OF A FEATHER</h4>
-          <p class="artist">Billie Eilish</p>
-          <span class="music-plays">Pop • May 17, 2024</span>
-        </div>
-        <div class="music-card">
-          <div class="music-thumb">
-            <img
-              src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=300&fit=crop&q=80"
-              alt="A Time of Quiet Between the Storms"
-            />
-            <button class="play-btn">▶</button>
-          </div>
-          <h4>A Time of Quiet Between the Storms</h4>
-          <p class="artist">Hans Zimmer</p>
-          <span class="music-plays">Soundtrack • Feb 23, 2024</span>
-        </div>
-        <div class="music-card">
-          <div class="music-thumb">
-            <img
-              src="https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?w=300&fit=crop&q=80"
-              alt="N95"
-            />
-            <button class="play-btn">▶</button>
-          </div>
-          <h4>N95</h4>
-          <p class="artist">Kendrick Lamar</p>
-          <span class="music-plays">Hip-Hop • May 13, 2022</span>
-        </div>
-        <div class="music-card">
-          <div class="music-thumb">
-            <img
-              src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300&fit=crop&q=80"
-              alt="Do I Wanna Know?"
-            />
-            <button class="play-btn">▶</button>
-          </div>
-          <h4>Do I Wanna Know?</h4>
-          <p class="artist">Arctic Monkeys</p>
-          <span class="music-plays">Rock • Jun 19, 2013</span>
-        </div>
-        <div class="music-card">
-          <div class="music-thumb">
-            <img
-              src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&fit=crop&q=80"
+              src="https://imgs.search.brave.com/GY7QG8_qd3nUdoS5Xqs4oEZt5ATrfyb9ghq97yTvdw4/rs:fit:500:0:0:0/g:ce/aHR0cHM6Ly91cGxv/YWQud2lraW1lZGlh/Lm9yZy93aWtpcGVk/aWEvZW4vdGh1bWIv/ZS9lNi9UaGVfV2Vl/a25kXy1fQmxpbmRp/bmdfTGlnaHRzLnBu/Zy81MDBweC1UaGVf/V2Vla25kXy1fQmxp/bmRpbmdfTGlnaHRz/LnBuZw"
               alt="Blinding Lights"
             />
             <button class="play-btn">▶</button>
           </div>
           <h4>Blinding Lights</h4>
           <p class="artist">The Weeknd</p>
-          <span class="music-plays">Pop • Nov 29, 2019</span>
+          <span class="music-plays">Synth-Pop • Nov 29, 2019</span>
         </div>
+
+        <!-- 2 -->
         <div class="music-card">
           <div class="music-thumb">
             <img
-              src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300&fit=crop&q=80"
-              alt="Starboy"
+              src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&fit=crop&q=80"
+              alt="Stop the Wedding"
             />
             <button class="play-btn">▶</button>
           </div>
-          <h4>Starboy</h4>
-          <p class="artist">The Weeknd, Daft Punk</p>
-          <span class="music-plays">Pop / R&B • Sep 21, 2016</span>
+          <h4>Stop the Wedding</h4>
+          <p class="artist">Ashe</p>
+          <span class="music-plays">Indie Pop • Sep 6, 2024</span>
         </div>
+
+        <!-- 3 -->
+        <div class="music-card">
+          <div class="music-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=300&fit=crop&q=80"
+              alt="Babydoll"
+            />
+            <button class="play-btn">▶</button>
+          </div>
+          <h4>Babydoll</h4>
+          <p class="artist">Jamie Miller</p>
+          <span class="music-plays">Pop • Oct 20, 2023</span>
+        </div>
+
+        <!-- 4 -->
+        <div class="music-card">
+          <div class="music-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=300&fit=crop&q=80"
+              alt="Just the Way You Are"
+            />
+            <button class="play-btn">▶</button>
+          </div>
+          <h4>Just the Way You Are</h4>
+          <p class="artist">Bruno Mars</p>
+          <span class="music-plays">Pop • Jul 20, 2010</span>
+        </div>
+
+        <!-- 5 -->
+        <div class="music-card">
+          <div class="music-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?w=300&fit=crop&q=80"
+              alt="Sorry"
+            />
+            <button class="play-btn">▶</button>
+          </div>
+          <h4>Sorry</h4>
+          <p class="artist">Justin Bieber</p>
+          <span class="music-plays">Dance-Pop • Oct 22, 2015</span>
+        </div>
+
+        <!-- 6 -->
+        <div class="music-card">
+          <div class="music-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300&fit=crop&q=80"
+              alt="Listen"
+            />
+            <button class="play-btn">▶</button>
+          </div>
+          <h4>Listen</h4>
+          <p class="artist">Beyoncé</p>
+          <span class="music-plays">R&B / Soul • Dec 5, 2006</span>
+        </div>
+
+        <!-- 7 -->
+        <div class="music-card">
+          <div class="music-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&fit=crop&q=80"
+              alt="Snooze"
+            />
+            <button class="play-btn">▶</button>
+          </div>
+          <h4>Snooze</h4>
+          <p class="artist">SZA</p>
+          <span class="music-plays">R&B • Dec 9, 2022</span>
+        </div>
+
+        <!-- 8 -->
         <div class="music-card">
           <div class="music-thumb">
             <img
               src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=300&fit=crop&q=80"
-              alt="Everlong"
+              alt="Beat It"
             />
             <button class="play-btn">▶</button>
           </div>
-          <h4>Everlong</h4>
-          <p class="artist">Foo Fighters</p>
-          <span class="music-plays">Rock • Aug 18, 1997</span>
+          <h4>Beat It</h4>
+          <p class="artist">Michael Jackson</p>
+          <span class="music-plays">Pop / Rock • Feb 14, 1983</span>
         </div>
+
+        <!-- 9 -->
         <div class="music-card">
           <div class="music-thumb">
             <img
               src="https://images.unsplash.com/photo-1487180144351-b8472da7d491?w=300&fit=crop&q=80"
-              alt="SICKO MODE"
+              alt="OK"
             />
             <button class="play-btn">▶</button>
           </div>
-          <h4>SICKO MODE</h4>
-          <p class="artist">Travis Scott</p>
-          <span class="music-plays">Hip-Hop • Aug 3, 2018</span>
+          <h4>OK</h4>
+          <p class="artist">Iyaz</p>
+          <span class="music-plays">Pop / R&B • Nov 20, 2010</span>
         </div>
+
+        <!-- 10 -->
         <div class="music-card">
           <div class="music-thumb">
             <img
               src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=300&fit=crop&q=80"
-              alt="Time"
+              alt="Closer"
             />
             <button class="play-btn">▶</button>
           </div>
-          <h4>Time (Inception OST)</h4>
-          <p class="artist">Hans Zimmer</p>
-          <span class="music-plays">Soundtrack • Jul 13, 2010</span>
+          <h4>Closer</h4>
+          <p class="artist">The Chainsmokers</p>
+          <span class="music-plays">EDM / Pop • Jul 29, 2016</span>
         </div>
+
+        <!-- 11 -->
         <div class="music-card">
           <div class="music-thumb">
             <img
               src="https://images.unsplash.com/photo-1460723237483-7a6dc9d0b212?w=300&fit=crop&q=80"
-              alt="Levitating"
+              alt="The Scientist"
             />
             <button class="play-btn">▶</button>
           </div>
-          <h4>Levitating</h4>
-          <p class="artist">Dua Lipa</p>
-          <span class="music-plays">Pop • Mar 27, 2020</span>
+          <h4>The Scientist</h4>
+          <p class="artist">Coldplay</p>
+          <span class="music-plays">Alternative Rock • Nov 4, 2002</span>
+        </div>
+
+        <!-- 12 -->
+        <div class="music-card">
+          <div class="music-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=300&fit=crop&q=80"
+              alt="Close Up"
+            />
+            <button class="play-btn">▶</button>
+          </div>
+          <h4>Close Up</h4>
+          <p class="artist">Olivia Dean</p>
+          <span class="music-plays">Neo-Soul / Pop • Aug 14, 2025</span>
         </div>
       </div>
     </main>
@@ -699,7 +958,7 @@
       <div class="catalog-grid-4">
         <div class="movie-card" onclick="showPage('details')">
           <img
-            src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=300&h=450&fit=crop&q=80"
+            src="https://imgs.search.brave.com/fR-YGSyYJ3dzFa8AxXRNBx9uh0h5DSf4bSUuWvMgf-s/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlLzg3alpFVnA0/Rlc2R3dUeDU2bWJi/cUlRUUY3NS5qcGc"
             alt="Dune: Part Two"
             class="movie-poster"
           />
@@ -714,7 +973,7 @@
         </div>
         <div class="movie-card" onclick="showPage('details')">
           <img
-            src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=300&h=450&fit=crop&q=80"
+            src="https://imgs.search.brave.com/eI0_P3zUr4qW4s_g3twNpWXTxQhJXvfIVX9F18nAz3I/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/cGVhY29ja3R2LmNv/bS9kYW0vZ3Jvd3Ro/L2Fzc2V0cy9DYW1w/YWlnbi9QMS9vcHBl/bmhlaW1lci9vcHBl/bmhlaW1lci12ZXJ0/aWNhbC1rZXktYXJ0/LmpwZz9kb3duc2l6/ZT0zODQwOiomb3V0/cHV0LWZvcm1hdD13/ZWJwJm91dHB1dC1x/dWFsaXR5PTc1"
             alt="Oppenheimer"
             class="movie-poster"
           />
@@ -729,7 +988,7 @@
         </div>
         <div class="movie-card" onclick="showPage('details')">
           <img
-            src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=300&h=450&fit=crop&q=80"
+            src="https://imgs.search.brave.com/BszAY1_uVhejso4djD5-rq71qIG84R-7lLn1Lk_v8rE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jYW52/YXMtbGIudHViaXR2/LmNvbS9vcHRzLzJn/dFZ1VV9CR3ZYcmpB/PT0vYmE4YTI5NWUt/NTUyZi00NzYxLTk5/YjgtY2VjNzE2NDM2/NTUyL0NKZ0RFTWNF/T2dVeExqRXVPUT09"
             alt="EEAAO"
             class="movie-poster"
           />
@@ -744,7 +1003,7 @@
         </div>
         <div class="movie-card" onclick="showPage('details')">
           <img
-            src="https://images.unsplash.com/photo-1635805737707-575885ab0820?w=300&h=450&fit=crop&q=80"
+            src="https://imgs.search.brave.com/210pmfSFAP-nPNpTJZKLuBnqKFlFn6PlCgbTF127DQ8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90aHVt/Yi53aWtpbWVkaWEu/b3JnL3dpa2lwZWRp/YS9lbi90aHVtYi9i/L2I0L1NwaWRlci1N/YW4tX0Fjcm9zc190/aGVfU3BpZGVyLVZl/cnNlX3Bvc3Rlci5q/cGcvMjUwcHgtU3Bp/ZGVyLU1hbi1fQWNy/b3NzX3RoZV9TcGlk/ZXItVmVyc2VfcG9z/dGVyLmpwZz91dG1f/c291cmNlPWVuLndp/a2lwZWRpYS5vcmcm/dXRtX2NhbXBhaWdu/PXBhcnNlciZ1dG1f/Y29udGVudD10aHVt/Ym5haWw"
             alt="Spider-Man"
             class="movie-poster"
           />
@@ -759,7 +1018,7 @@
         </div>
         <div class="movie-card" onclick="showPage('details')">
           <img
-            src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=300&h=450&fit=crop&q=80"
+            src="https://imgs.search.brave.com/bmMNQ6iEXzcZuRkn0AZS6tI3Kv298BGysnBep9dk_cU/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL0EwRkJVd2Vp/YmlBV21VUmtLOTgw/akVOQXZkVS5qcGc"
             alt="The Batman"
             class="movie-poster"
           />
@@ -774,7 +1033,7 @@
         </div>
         <div class="movie-card" onclick="showPage('details')">
           <img
-            src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=300&h=450&fit=crop&q=80"
+            src="https://imgs.search.brave.com/rrBOK-ptRHY9ILZBRJZ5MBpCoRtCSb6r3lc11PlyeNY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/ZGlzcGxhdGUuY29t/L2FydHdvcmsvMjAy/Ni0wNi0wOC85YzZk/MTgzNS0xNmRhLTRk/YjItYjUzNC0zNzJm/ZjUxYTkyMDMuanBn/P3NwZWVkc2l6ZT13/XzY4MQ"
             alt="Interstellar"
             class="movie-poster"
           />
@@ -789,7 +1048,7 @@
         </div>
         <div class="movie-card" onclick="showPage('details')">
           <img
-            src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=300&h=450&fit=crop&q=80"
+            src="https://imgs.search.brave.com/blF2iOXMziERSjUp3v73c1JsoXcf1_Cm1xkX25sLnsA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly91cGxv/YWQud2lraW1lZGlh/Lm9yZy93aWtpcGVk/aWEvZW4vMi8yZS9J/bmNlcHRpb25fKDIw/MTApX3RoZWF0cmlj/YWxfcG9zdGVyLmpw/Zz91dG1fc291cmNl/PWVuLndpa2lwZWRp/YS5vcmcmdXRtX2Nh/bXBhaWduPXBhcnNl/ciZ1dG1fY29udGVu/dD10aHVtYm5haWxf/dW5zY2FsZWQ"
             alt="Inception"
             class="movie-poster"
           />
@@ -804,7 +1063,7 @@
         </div>
         <div class="movie-card" onclick="showPage('details')">
           <img
-            src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=300&h=450&fit=crop&q=80"
+            src="https://imgs.search.brave.com/Rbn88rsw5CkToruNPZW0--lKOe6NKFzvrPbR5Ev5jQ4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pNS53/YWxtYXJ0aW1hZ2Vz/LmNvbS9zZW8vREMt/Q29taWNzLU1vdmll/LVRoZS1EYXJrLUtu/aWdodC1CYXRtYW4t/TG9nby1vbi1GaXJl/LU9uZS1TaGVldC1X/YWxsLVBvc3Rlci0y/Mi0zNzUteC0zNF8y/ZWQwZmQwNi03MmQ1/LTRhZmQtYWYwZC0y/OTNiZjU1MjMxY2Iu/M2JiYTdjZGI3ZjYx/YTkwMDg1Zjc3YTNm/NjkzMDM0NGEuanBl/Zz9vZG5IZWlnaHQ9/NTc2Jm9kbldpZHRo/PTU3NiZvZG5CZz1G/RkZGRkY"
             alt="The Dark Knight"
             class="movie-poster"
           />
@@ -819,7 +1078,7 @@
         </div>
         <div class="movie-card" onclick="showPage('details')">
           <img
-            src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=300&h=450&fit=crop&q=80"
+            src="https://imgs.search.brave.com/K0rJO8pZbXLYJv4pYatv7FbfI9R7MMbI6FsNWWDCQFk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9nb2xk/ZW5nbG9iZXMuY29t/L3dwLWNvbnRlbnQv/dXBsb2Fkcy8yMDIz/LzEwL2xhLWxhLWxh/bmQtMjAxNi5qcGc_/dz02MDA_dz02MDA"
             alt="La La Land"
             class="movie-poster"
           />
@@ -834,7 +1093,7 @@
         </div>
         <div class="movie-card" onclick="showPage('details')">
           <img
-            src="https://images.unsplash.com/photo-1505686994434-e3cc5abf1330?w=300&h=450&fit=crop&q=80"
+            src="https://imgs.search.brave.com/9dJ6tkKlnQOH-5fRbvoraW09cvCKXKPfLWWea0T-xUA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/YmxhY2thcnRkZXBv/dC5jb20vY2RuL3No/b3AvcHJvZHVjdHMv/Z2V0LW91dC1tb3Zp/ZS1wb3N0ZXItMjAx/Ny0xMDIwNzc3MjE0/XzRhYzM3N2U4LWM2/YjgtNDA5Ni04NTA0/LTkzMzRiNDNmOGU4/NV8xODAweDE4MDAu/anBnP3Y9MTczMzA4/MzQyOQ"
             alt="Get Out"
             class="movie-poster"
           />
@@ -849,7 +1108,7 @@
         </div>
         <div class="movie-card" onclick="showPage('details')">
           <img
-            src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?w=300&h=450&fit=crop&q=80"
+            src="https://imgs.search.brave.com/2MtJ7Bs7AxnbS43RHfmdTfteH5bzYv5ffEjZQY_AGFs/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzMw/MF9hbmRfaDQ1MF9m/YWNlL2VXZHlZUXJl/amE2SkdDenFIV1hw/V0hEcnJQby5qcGc"
             alt="The Grand Budapest Hotel"
             class="movie-poster"
           />
@@ -864,7 +1123,7 @@
         </div>
         <div class="movie-card" onclick="showPage('details')">
           <img
-            src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=300&h=450&fit=crop&q=80"
+            src="https://imgs.search.brave.com/HZ75G_N2VWVwlmayO-2dPO-lYcwVG9EiRRksZAtTQkU/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL2Q2MjZjTW8x/bm5BSkpoRWZ0SE9X/djAwOVpnZy5qcGc"
             alt="Parasite"
             class="movie-poster"
           />
@@ -894,7 +1153,7 @@
       <div class="quick-peek-box" style="margin-bottom: 30px">
         <div class="peek-poster">
           <img
-            src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=300&h=450&fit=crop&q=80"
+            src="https://imgs.search.brave.com/fR-YGSyYJ3dzFa8AxXRNBx9uh0h5DSf4bSUuWvMgf-s/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlLzg3alpFVnA0/Rlc2R3dUeDU2bWJi/cUlRUUY3NS5qcGc"
             alt="Dune: Part Two"
             style="width: 220px"
           />
@@ -937,7 +1196,7 @@
       <div class="quick-peek-box">
         <div class="peek-poster">
           <img
-            src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=300&h=450&fit=crop&q=80"
+            src="https://imgs.search.brave.com/eI0_P3zUr4qW4s_g3twNpWXTxQhJXvfIVX9F18nAz3I/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/cGVhY29ja3R2LmNv/bS9kYW0vZ3Jvd3Ro/L2Fzc2V0cy9DYW1w/YWlnbi9QMS9vcHBl/bmhlaW1lci9vcHBl/bmhlaW1lci12ZXJ0/aWNhbC1rZXktYXJ0/LmpwZz9kb3duc2l6/ZT0zODQwOiomb3V0/cHV0LWZvcm1hdD13/ZWJwJm91dHB1dC1x/dWFsaXR5PTc1"
             alt="Oppenheimer"
             style="width: 220px"
           />

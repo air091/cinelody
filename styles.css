@@ -346,14 +346,77 @@ body {
 }
 
 .cat-icon {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  perspective: 500px;
+
+  /* 3D Bevel, Specular Top Rim & Extruded Bottom Edge */
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(0, 0, 0, 0.22) 100%
+  );
+  border-top: 1.5px solid rgba(255, 255, 255, 0.65);
+  border-left: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 3px solid rgba(0, 0, 0, 0.38);
+
+  box-shadow:
+    0 10px 18px rgba(0, 0, 0, 0.35),
+    0 4px 6px rgba(0, 0, 0, 0.25),
+    inset 0 2px 4px rgba(255, 255, 255, 0.45),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.28);
+
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
+}
+
+.cat-icon::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  right: 6px;
+  height: 42%;
+  border-radius: 10px 10px 50% 50%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.icon-3d {
   font-size: 26px;
   line-height: 1;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
-  transition: transform 0.25s ease;
+  display: inline-block;
+  transform: translateZ(14px);
+  filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.42))
+    drop-shadow(0 1px 0 rgba(255, 255, 255, 0.35));
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cat-card:hover .cat-icon {
-  transform: scale(1.16) rotate(-6deg);
+  transform: perspective(500px) rotateX(10deg) rotateY(-12deg) translateY(-3px)
+    scale(1.08);
+  box-shadow:
+    6px 14px 22px rgba(0, 0, 0, 0.45),
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    inset 0 2px 5px rgba(255, 255, 255, 0.6),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.cat-card:hover .icon-3d {
+  transform: translateZ(24px) scale(1.12) rotate(6deg);
 }
 
 .cat-type {
