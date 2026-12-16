@@ -263,6 +263,9 @@ body {
 /* ==========================================================================
    EXPLORE CATEGORIES (GRID)
    ========================================================================== */
+/* ==========================================================================
+   EXPLORE CATEGORIES (INTERACTIVE GRADIENT GRID)
+   ========================================================================== */
 .category-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -270,56 +273,189 @@ body {
 }
 
 .cat-card {
-  padding: 22px 18px;
-  border-radius: 8px;
+  --grad-start: #ec4899;
+  --grad-mid: #db2777;
+  --grad-end: #831843;
+  --glow-color: rgba(236, 72, 153, 0.35);
+
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  border-radius: 12px;
   color: #ffffff;
   cursor: pointer;
-  transition: transform 0.2s ease;
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(255, 255, 255, 0.24),
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      var(--grad-start) 0%,
+      var(--grad-mid) 55%,
+      var(--grad-end) 100%
+    );
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* Subtle light sweep across the card on hover */
+.cat-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
 }
 
 .cat-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-5px) scale(1.015);
+  border-color: rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 16px 30px rgba(0, 0, 0, 0.45),
+    0 0 24px var(--glow-color);
+}
+
+.cat-card:hover::before {
+  transform: translateX(120%);
+}
+
+.cat-card:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.cat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
 }
 
 .cat-icon {
-  font-size: 24px;
-  margin-bottom: 8px;
+  font-size: 26px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+  transition: transform 0.25s ease;
+}
+
+.cat-card:hover .cat-icon {
+  transform: scale(1.16) rotate(-6deg);
+}
+
+.cat-type {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(11, 15, 25, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .cat-card h3 {
-  font-size: 16px;
-  margin-bottom: 4px;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.cat-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .cat-card p {
   font-size: 12px;
-  opacity: 0.85;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
 }
 
-/* Category Colors */
+.cat-arrow {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.cat-card:hover .cat-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Vibrant Multi-Stop Category Gradients */
 .cat-pop {
-  background: linear-gradient(135deg, #ec4899, #be185d);
+  --grad-start: #ff5fa2;
+  --grad-mid: #ec4899;
+  --grad-end: #831843;
+  --glow-color: rgba(236, 72, 153, 0.38);
 }
+
 .cat-rock {
-  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  --grad-start: #ff6b6b;
+  --grad-mid: #ef4444;
+  --grad-end: #7f1d1d;
+  --glow-color: rgba(239, 68, 68, 0.38);
 }
+
 .cat-hiphop {
-  background: linear-gradient(135deg, #f59e0b, #b45309);
+  --grad-start: #fbbf24;
+  --grad-mid: #f59e0b;
+  --grad-end: #78350f;
+  --glow-color: rgba(245, 158, 11, 0.38);
 }
+
 .cat-action {
-  background: linear-gradient(135deg, #06b6d4, #0369a1);
+  --grad-start: #22d3ee;
+  --grad-mid: #0284c7;
+  --grad-end: #0c4a6e;
+  --glow-color: rgba(34, 211, 238, 0.35);
 }
+
 .cat-comedy {
-  background: linear-gradient(135deg, #eab308, #a16207);
+  --grad-start: #fde047;
+  --grad-mid: #eab308;
+  --grad-end: #713f12;
+  --glow-color: rgba(234, 179, 8, 0.35);
 }
+
 .cat-horror {
-  background: linear-gradient(135deg, #8b5cf6, #5b21b6);
+  --grad-start: #a78bfa;
+  --grad-mid: #7c3aed;
+  --grad-end: #3b0764;
+  --glow-color: rgba(139, 92, 246, 0.4);
 }
+
 .cat-romance {
-  background: linear-gradient(135deg, #f43f5e, #be123c);
+  --grad-start: #fb7185;
+  --grad-mid: #e11d48;
+  --grad-end: #6b0f26;
+  --glow-color: rgba(244, 63, 94, 0.38);
 }
+
 .cat-drama {
-  background: linear-gradient(135deg, #10b981, #047857);
+  --grad-start: #34d399;
+  --grad-mid: #059669;
+  --grad-end: #064e3b;
+  --glow-color: rgba(16, 185, 129, 0.35);
 }
 
 /* ==========================================================================
